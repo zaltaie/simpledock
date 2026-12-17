@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The app's character, drawn from its icon: a chunky folder with two eyes and apps tucked
-/// in behind. Its eyes follow the pointer and blink now and then; click it and it hops.
+/// The app's character, drawn from its icon: a classic tabbed folder in lavender with a face in
+/// square pixels, after the earliest desktop icons. Its eyes follow the pointer and blink now and then; click it and it hops.
 /// It's happy when your Dock updates. It only blinks in the window you're using.
 struct Buddy: View {
     enum Mood { case calm, happy }
@@ -17,23 +17,22 @@ struct Buddy: View {
     @State private var hops = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.controlActiveState) private var activeState
-    /// Not under Reduce Motion, and not in a window you aren't using: with Dock Buddy in the
+    /// Not under Reduce Motion, and not in a window you aren't using: with SimpleDock in the
     /// background the loop isn't running at all, so it never wakes the Mac to blink unseen.
     private var blinks: Bool { activeState != .inactive && !reduceMotion }
 
     var body: some View {
         let u = size / 1024   // the icon's 1024-point grid
         ZStack(alignment: .topLeading) {
-            tile(.tuckedBlue, x: 236, y: 178, side: 236, radius: 64, angle: -11, u: u)
-            tile(.tuckedPink, x: 552, y: 178, side: 236, radius: 64, angle: 10, u: u)
-            tile(.tuckedYellow, x: 400, y: 140, side: 224, radius: 62, angle: -2, u: u)
-            RoundedRectangle(cornerRadius: 156 * u, style: .continuous)
-                .fill(Color.buddyBody)
-                .frame(width: 684 * u, height: 512 * u)
+            FolderBack()
+                .fill(LinearGradient(colors: [.folderBackTop, .folderBackBottom], startPoint: .top, endPoint: .bottom))
+                .frame(width: size, height: size)
+            RoundedRectangle(cornerRadius: 64 * u, style: .continuous)
+                .fill(LinearGradient(colors: [.folderFrontTop, .folderFrontBottom], startPoint: .top, endPoint: .bottom))
+                .frame(width: 720 * u, height: 452 * u)
                 .shadow(color: .buddyShadow, radius: 24 * u, y: 10 * u)
-                .offset(x: 170 * u, y: 352 * u)
-            eye(x: 388, u: u)
-            eye(x: 576, u: u)
+                .offset(x: 152 * u, y: 368 * u)
+            face(u: u)
         }
         .frame(width: size, height: size, alignment: .topLeading)
         .hops(on: hops, height: 70 * u)
@@ -50,31 +49,26 @@ struct Buddy: View {
         .accessibilityHidden(true)
     }
 
-    private func tile(_ color: Color, x: CGFloat, y: CGFloat, side: CGFloat, radius: CGFloat, angle: Double, u: CGFloat) -> some View {
-        RoundedRectangle(cornerRadius: radius * u, style: .continuous)
-            .fill(color)
-            .frame(width: side * u, height: side * u)
-            .rotationEffect(.degrees(angle))
-            .offset(x: x * u, y: y * u)
-    }
-
-    @ViewBuilder private func eye(x: CGFloat, u: CGFloat) -> some View {
-        let look = reduceMotion ? .zero : CGSize(width: gaze.width * 30 * u, height: gaze.height * 22 * u)
-        Group {
-            if mood == .happy {
-                // A happy eye is a little arch.
-                Path { path in
-                    path.addArc(center: CGPoint(x: 40 * u, y: 92 * u), radius: 46 * u,
-                                startAngle: .degrees(200), endAngle: .degrees(340), clockwise: false)
-                }
-                .stroke(Color.buddyEye, style: StrokeStyle(lineWidth: 34 * u, lineCap: .round))
-            } else {
-                Capsule().fill(Color.buddyEye)
-                    .scaleEffect(x: 1, y: blinking ? 0.08 : 1)
+    /// The face, in square pixels of 34 points as in the icon: two eyes and a smile. The eyes
+    /// move a whole half pixel at a time, so it stays a pixel face as it looks around.
+    private func face(u: CGFloat) -> some View {
+        let p = 34 * u
+        let step = 17 * u
+        let look = reduceMotion ? .zero : CGSize(width: (gaze.width * 2).rounded() * step,
+                                                 height: (gaze.height * 2).rounded() * step)
+        let eyeHeight = mood == .happy ? p : (blinking ? p / 4 : 3 * p)
+        return ZStack(alignment: .topLeading) {
+            ForEach([0, 6], id: \.self) { column in
+                Rectangle().fill(Color.buddyEye)
+                    .frame(width: 2 * p, height: eyeHeight)
+                    .offset(x: CGFloat(column) * p + look.width,
+                            y: 3 * p - eyeHeight + look.height)
             }
+            Rectangle().fill(Color.buddyEye).frame(width: p, height: p).offset(y: 4 * p)
+            Rectangle().fill(Color.buddyEye).frame(width: p, height: p).offset(x: 7 * p, y: 4 * p)
+            Rectangle().fill(Color.buddyEye).frame(width: 6 * p, height: p).offset(x: p, y: 5 * p)
         }
-        .frame(width: 80 * u, height: 156 * u)
-        .offset(x: x * u + look.width, y: 520 * u + look.height)
+        .offset(x: 376 * u, y: 494 * u)
         .animation(.brisk(duration: 0.18), value: gaze)
     }
 
@@ -148,9 +142,34 @@ extension View {
     }
 }
 
-// The character's own colours, from the app icon.
+/// The folder's back and its tab, on the icon's 1024-point grid: the tab on the left with a
+/// slanted edge, the back panel behind the front one.
+private struct FolderBack: Shape {
+    func path(in rect: CGRect) -> Path {
+        let u = rect.width / 1024
+        func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + x * u, y: rect.minY + y * u) }
+        var path = Path()
+        path.move(to: pt(152, 700))
+        path.addLine(to: pt(152, 300))
+        path.addQuadCurve(to: pt(208, 244), control: pt(152, 244))
+        path.addLine(to: pt(400, 244))
+        path.addQuadCurve(to: pt(436, 260), control: pt(424, 244))
+        path.addLine(to: pt(488, 318))
+        path.addLine(to: pt(816, 318))
+        path.addQuadCurve(to: pt(872, 374), control: pt(872, 318))
+        path.addLine(to: pt(872, 700))
+        path.closeSubpath()
+        return path
+    }
+}
+
+// The character's own colours (Documentation/BRAND.md): the icon's lavenders, a step deeper,
+// because the folder sits on a white window here, not on the icon's violet.
 extension Color {
-    static let buddyBody = Color.white
+    static let folderBackTop = Color(red: 0.663, green: 0.639, blue: 1)       // #A9A3FF
+    static let folderBackBottom = Color(red: 0.553, green: 0.525, blue: 0.98) // #8D86FA
+    static let folderFrontTop = Color(red: 0.894, green: 0.882, blue: 1)      // #E4E1FF
+    static let folderFrontBottom = Color(red: 0.765, green: 0.745, blue: 1)   // #C3BEFF
     static let buddyEye = Color(red: 0.067, green: 0.067, blue: 0.067)
     static let buddyShadow = Color.black.opacity(0.18)
     static let tuckedBlue = Color(red: 0.239, green: 0.545, blue: 1)

@@ -1,2 +1,2 @@
-- Dock Buddy now runs on Intel Macs, and on macOS 13 Ventura or later.
-- Two downloads, one for Apple silicon and one for Intel. Each holds only the code its Mac runs, so it's smaller. Your copy updates to the right one by itself.
+- Dock Buddy is now SimpleDock. Your folders, settings and Dock stay as they are.
+- A new icon: a lavender folder with a pixel face.

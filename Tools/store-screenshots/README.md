@@ -18,16 +18,16 @@ swiftc windows.swift -o $S/windows; swiftc click.swift -o $S/click
 $S/vdisplay 40 &                                # only if the Mac's screen isn't Retina
 ```
 
-Wrap `.build/debug/DockBuddy` in a throwaway `Dock Buddy.app` (Info.plist with `CFBundleName` Dock Buddy, a bundle ID that isn't the store one, and `AppIcon.icns` + `Assets.car` from a release archive, then `codesign -s -`). Started with `open`, macOS lets it come to the front; a bare executable launched from a shell stays inactive and draws grey traffic lights.
+Wrap `.build/debug/SimpleDock` in a throwaway `SimpleDock.app` (Info.plist with `CFBundleName` SimpleDock, a bundle ID that isn't the store one, and `AppIcon.icns` + `Assets.car` from a release archive, then `codesign -s -`). Started with `open`, macOS lets it come to the front; a bare executable launched from a shell stays inactive and draws grey traffic lights.
 
 ```sh
 python3 seed.py messy $S/messy    # crowded Dock, the welcome
-open -n "$S/Dock Buddy.app" --env DOCKBUDDY_SANDBOX=$S/messy --env DOCKBUDDY_APPEARANCE=dark
+open -n "$S/SimpleDock.app" --env DOCKBUDDY_SANDBOX=$S/messy --env DOCKBUDDY_APPEARANCE=dark
 python3 seed.py tidy $S/tidy      # seven folders, each with its own look
-open -n "$S/Dock Buddy.app" --env DOCKBUDDY_SANDBOX=$S/tidy --env DOCKBUDDY_APPEARANCE=dark
+open -n "$S/SimpleDock.app" --env DOCKBUDDY_SANDBOX=$S/tidy --env DOCKBUDDY_APPEARANCE=dark
 ```
 
-Move the window onto the Retina display (System Events `set position`), click with `$S/click x y` (the menu bar icon, a sidebar row, the rainbow swatch), find window ids with `$S/windows "Dock Buddy"`, and capture with `screencapture -o -x -l <id>` (or `-R` for a window with a popover or alert over it). The capture names `compose.py` expects are listed at its top. Then:
+Move the window onto the Retina display (System Events `set position`), click with `$S/click x y` (the menu bar icon, a sidebar row, the rainbow swatch), find window ids with `$S/windows "SimpleDock"`, and capture with `screencapture -o -x -l <id>` (or `-R` for a window with a popover or alert over it). The capture names `compose.py` expects are listed at its top. Then:
 
 ```sh
 python3 compose.py $S/raw ../../Documentation/AppStore

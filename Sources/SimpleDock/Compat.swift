@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-// macOS 13 and 14 stand-ins for what Dock Buddy uses from later macOS, so it runs on Intel Macs
+// macOS 13 and 14 stand-ins for what SimpleDock uses from later macOS, so it runs on Intel Macs
 // that stop at Ventura. Each takes the newer API where there is one, so on macOS 26 nothing
 // looks or works differently. The older look is plain and light on the graphics chip:
 // materials in place of Liquid Glass, and no effects that redraw every frame.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dock-buddy.pages.dev/sitemap.xml
+Sitemap: https://simpledock.pages.dev/sitemap.xml

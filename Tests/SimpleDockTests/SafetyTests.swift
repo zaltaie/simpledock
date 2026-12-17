@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import DockBuddy
+@testable import SimpleDock
 
 /// What must never happen to a Dock: an icon lost, a question mark put in it, or an Apply
 /// planned against a Dock that couldn't be read. Like the plan tests, these run over a made-up
@@ -28,7 +28,7 @@ struct SafetyTests {
     }
 
     private func temporaryFolder() throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appending(path: "DockBuddyTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        let dir = FileManager.default.temporaryDirectory.appending(path: "SimpleDockTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }
@@ -139,7 +139,7 @@ struct SafetyTests {
 
     /// Restore Previous Dock never leaves an app with nowhere to open it from.
     @Test func restoringKeepsEveryAppInReach() throws {
-        let root = URL(fileURLWithPath: "/tmp/DockBuddyTests/Dock Folders", isDirectory: true)
+        let root = URL(fileURLWithPath: "/tmp/SimpleDockTests/Dock Folders", isDirectory: true)
         func app(_ name: String) -> URL { URL(fileURLWithPath: "/System/Applications/\(name).app") }
         func tiles(_ names: [String]) -> [[String: Any]] { names.map { DockTile.appTile(app($0)) } }
         func names(_ state: DockState) -> [String] {

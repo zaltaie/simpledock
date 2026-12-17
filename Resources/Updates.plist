@@ -7,7 +7,7 @@
 <plist version="1.0">
 <dict>
 	<key>SUFeedURL</key>
-	<string>https://github.com/zaltaie/dock-buddy/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/zaltaie/simpledock/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>TCIkEu1CgsylA7Y8Agw5SwoVEpXTiPNxyilXdWIBFCw=</string>
 	<key>SUEnableAutomaticChecks</key>

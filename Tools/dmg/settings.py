@@ -1,5 +1,5 @@
-# dmgbuild settings for Dock-Buddy.dmg (https://dmgbuild.readthedocs.io).
-# make-dmg.sh passes -D app=<Dock Buddy.app> -D background=<background.tiff>.
+# dmgbuild settings for SimpleDock.dmg (https://dmgbuild.readthedocs.io).
+# make-dmg.sh passes -D app=<SimpleDock.app> -D background=<background.tiff>.
 # The icon positions are the centres of the icons, in points from the window's top left;
 # background.swift draws the art around them, so change both together.
 import os.path

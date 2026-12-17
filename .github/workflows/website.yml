@@ -1,4 +1,4 @@
-# Publishes website/public to Cloudflare Pages (project "dock-buddy", https://dock-buddy.pages.dev).
+# Publishes website/public to Cloudflare Pages (project "simpledock", https://simpledock.pages.dev).
 #  - A push to main that touches website/ goes live.
 #  - A pull request gets its own preview address, posted on the run's summary.
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (Account → Cloudflare Pages → Edit) and
@@ -59,7 +59,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           wranglerVersion: "4.171.1"
-          command: pages deploy website/public --project-name=dock-buddy --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
+          command: pages deploy website/public --project-name=simpledock --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
 
       - name: Summary
         if: env.HAS_TOKEN == 'true'

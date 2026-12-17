@@ -32,7 +32,7 @@ for t in record ui pointer wall; do swiftc -O $t.swift -o work/$t; done
 work/vdisplay16x9 &                                   # prints the display's ID; leave it running
 ```
 
-Make the test copy the way `Tools/store-screenshots/README.md` describes, in `~/.dockbuddy-video/Dock Buddy.app` (a hidden folder at the top of your home folder: copies on the Desktop or in Documents stall on a permission prompt). Put `work/stage.dylib` beside it and sign both with `codesign -s - --force`. Then:
+Make the test copy the way `Tools/store-screenshots/README.md` describes, in `~/.dockbuddy-video/SimpleDock.app` (a hidden folder at the top of your home folder: copies on the Desktop or in Documents stall on a permission prompt). Put `work/stage.dylib` beside it and sign both with `codesign -s - --force`. Then:
 
 ```sh
 export DOCKBUDDY_VIDEO_DISPLAY=<the ID>               # and DOCKBUDDY_VIDEO_LEFT if the display isn't at x = -1920

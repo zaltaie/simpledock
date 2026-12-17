@@ -1,10 +1,10 @@
 // Lists the on-screen windows of one process: id, layer, bounds (points), title.
 // `screencapture -o -l <id>` then captures one of them at the display's own scale.
-//   swiftc windows.swift -o windows && ./windows DockBuddy
+//   swiftc windows.swift -o windows && ./windows SimpleDock
 import CoreGraphics
 import Foundation
 
-let owner = CommandLine.arguments.dropFirst().first ?? "DockBuddy"
+let owner = CommandLine.arguments.dropFirst().first ?? "SimpleDock"
 let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
 for window in list where (window[kCGWindowOwnerName as String] as? String) == owner {
     let id = window[kCGWindowNumber as String] as? Int ?? 0

@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Packs an app into the DMG people download: a window with the art from background.swift,
 # the app on the left and Applications on the right.
-#   Tools/dmg/make-dmg.sh "build/notarized/Dock Buddy.app" build/Dock-Buddy.dmg
+#   Tools/dmg/make-dmg.sh "build/notarized/SimpleDock.app" build/SimpleDock.dmg
 # Needs Python 3 and swiftc (Xcode). dmgbuild goes in a venv under build/, made on first use.
 set -euo pipefail
-APP="${1:?usage: make-dmg.sh <Dock Buddy.app> <out.dmg>}"; OUT="${2:?usage: make-dmg.sh <Dock Buddy.app> <out.dmg>}"
+APP="${1:?usage: make-dmg.sh <SimpleDock.app> <out.dmg>}"; OUT="${2:?usage: make-dmg.sh <SimpleDock.app> <out.dmg>}"
 HERE="${0:A:h}"; ROOT="${HERE:h:h}"
 [[ -d "$APP" ]] || { echo "No app at $APP" >&2; exit 1; }
 [[ "$APP" = /* ]] || APP="$PWD/$APP"
@@ -25,7 +25,7 @@ tiffutil -cathidpicheck "$ART/background.png" "$ART/background@2x.png" -out "$AR
 
 rm -f "$OUT"
 # (dmgbuild calls hdiutil, which on macOS 27 warns that it's deprecated; those lines are dropped.)
-"$TOOLS/bin/dmgbuild" -s "$HERE/settings.py" -D app="$APP" -D background="$ART/background.tiff" "Dock Buddy" "$OUT" \
+"$TOOLS/bin/dmgbuild" -s "$HERE/settings.py" -D app="$APP" -D background="$ART/background.tiff" "SimpleDock" "$OUT" \
   2> >(grep -v 'is deprecated' >&2)
 # The app must come out exactly as it went in: signed, stapled, nothing added to the bundle.
 M="$(mktemp -d)"

@@ -91,9 +91,9 @@ inside the first 0.25 s of the segment it leads into.
 
 4. end       the icon, the name huge, a line and an address, on one left edge
    { "type": "end", "dur": 4,
-     "title": "Dock Buddy",
+     "title": "SimpleDock",
      "line": "Free. Open source. No data collected.",
-     "url": "github.com/zaltaie/dock-buddy" }
+     "url": "github.com/zaltaie/simpledock" }
 
    icon        a PNG (default assets/icon.png)        icon_size   default 200
    size, line_size, url_size      defaults 330, 64, 44

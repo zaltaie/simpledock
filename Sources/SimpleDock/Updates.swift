@@ -7,7 +7,7 @@ import SwiftUI
 /// appcast.xml attached to the latest GitHub release (`SUFeedURL` in Resources/Updates.plist)
 /// and offers a newer version, which must be signed with the key in `SUPublicEDKey`.
 ///
-/// Only the DockBuddyDirect target (`./build.sh --dmg`) sets `DIRECT` and links Sparkle. The
+/// Only the SimpleDockDirect target (`./build.sh --dmg`) sets `DIRECT` and links Sparkle. The
 /// Mac App Store edition gets its updates from the store (App Review 2.4.5(vii)), and plain
 /// `swift build` / `./build.sh` copies have no updater.
 @MainActor
@@ -27,7 +27,7 @@ enum Updates {
     }
 }
 
-/// Dock Buddy → Check for Updates…, off while a check is already running.
+/// SimpleDock → Check for Updates…, off while a check is already running.
 struct CheckForUpdatesButton: View {
     @StateObject private var model = CheckForUpdatesModel()
 
@@ -61,7 +61,7 @@ struct UpdateSettings: View {
         } header: {
             Text("Updates")
         } footer: {
-            Text("Once a day, Dock Buddy asks GitHub for a newer version. Nothing about you or your Dock is sent.")
+            Text("Once a day, SimpleDock asks GitHub for a newer version. Nothing about you or your Dock is sent.")
                 .foregroundStyle(.secondary)
         }
     }

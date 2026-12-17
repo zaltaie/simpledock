@@ -180,7 +180,7 @@ enum DockPrefs {
 }
 
 /// Folders live in ~/Dock Folders, one real folder each, holding a shortcut for each app (`AppOpener`).
-/// The app was renamed Dock Buddy; this folder and the backups keep the old name, so Dock tiles and backups made before still work.
+/// The app was renamed SimpleDock; this folder and the backups keep the old name, so Dock tiles and backups made before still work.
 enum FolderDisk {
     /// Your home folder; the app's own container in the Mac App Store edition; the test folder in test mode.
     static let home = (DockHelper.sandboxed ? nil : TestMode.dir) ?? FileManager.default.homeDirectoryForCurrentUser
@@ -207,7 +207,7 @@ enum FolderDisk {
     struct Entry {
         /// An app kept in the folder itself, a shortcut (`AppOpener`), or one that's outdated and
         /// is swapped for a shortcut on the next sync: a symlink or alias (from before shortcuts), a
-        /// Dock Buddy opener from 1.2 or before, or a shortcut to where its app used to be.
+        /// SimpleDock opener from 1.2 or before, or a shortcut to where its app used to be.
         enum Kind { case app, outdated, opener }
         var url: URL; var target: URL; var kind: Kind; var label: String
     }

@@ -1,6 +1,6 @@
-# Dock Buddy website
+# SimpleDock website
 
-**Live:** https://dock-buddy.pages.dev (Cloudflare Pages, project `dock-buddy`)
+**Live:** https://simpledock.pages.dev (Cloudflare Pages, project `simpledock`)
 
 Plain HTML, CSS and one script. No build step and no dependencies: what's in `public/` is what's online.
 
@@ -37,24 +37,24 @@ cd website/public && python3 -m http.server 8000   # then open http://localhost:
 
 **Add a question to the FAQ:** copy one `<details>…</details>` block in `index.html` and change its question and answer.
 
-**When Dock Buddy is on the Mac App Store:** in `_redirects`, remove the `#` before `/app-store`, and add a button or link to `/app-store` where you want it.
+**When SimpleDock is on the Mac App Store:** in `_redirects`, remove the `#` before `/app-store`, and add a button or link to `/app-store` where you want it.
 
 ## App Store Connect
 
-Set in App Store Connect (Dock Buddy, app 6844244443):
+Set in App Store Connect (SimpleDock, app 6844244443):
 
-- **Privacy Policy URL:** https://dock-buddy.pages.dev/privacy
-- **Support URL:** https://dock-buddy.pages.dev/support
+- **Privacy Policy URL:** https://simpledock.pages.dev/privacy
+- **Support URL:** https://simpledock.pages.dev/support
 - **Marketing URL:** left empty on purpose: the site offers the free download, and the store edition is planned as paid (`Documentation/APP_STORE.md`).
 
 ## Setup (done once, December 7, 2026)
 
-- Cloudflare Pages project `dock-buddy`, production branch `main`. Created as a classic Pages project (`wrangler pages project create … --force`) so it keeps the `pages.dev` address; new Wrangler versions would otherwise make a Worker instead.
+- Cloudflare Pages project `simpledock`, production branch `main`. Created as a classic Pages project (`wrangler pages project create … --force`) so it keeps the `pages.dev` address; new Wrangler versions would otherwise make a Worker instead.
 - GitHub repository secrets, set once (until they're set, the workflow checks the pages and skips the deploy):
   1. Make a token at https://dash.cloudflare.com/profile/api-tokens → Create Token → Custom token, with the permission **Account · Cloudflare Pages · Edit**.
-  2. `gh secret set CLOUDFLARE_API_TOKEN -R zaltaie/dock-buddy` and paste it.
-  3. `gh secret set CLOUDFLARE_ACCOUNT_ID -R zaltaie/dock-buddy --body 49fa1b7cd58708d8fdc9ddc18961543b`
+  2. `gh secret set CLOUDFLARE_API_TOKEN -R zaltaie/simpledock` and paste it.
+  3. `gh secret set CLOUDFLARE_ACCOUNT_ID -R zaltaie/simpledock --body 49fa1b7cd58708d8fdc9ddc18961543b`
 - The old GitHub Pages addresses (`docs/`) forward here, so links to `zaltaie.github.io/dock-buddy` keep working.
-- A custom domain can be added in the Cloudflare dashboard: Workers & Pages → dock-buddy → Custom domains. Then update the addresses in the `<head>` of each page, `robots.txt`, `sitemap.xml` and App Store Connect.
+- A custom domain can be added in the Cloudflare dashboard: Workers & Pages → simpledock → Custom domains. Then update the addresses in the `<head>` of each page, `robots.txt`, `sitemap.xml` and App Store Connect.
 
 The font is Archivo (SIL Open Font License, `public/assets/fonts/archivo-OFL.txt`), served from this site. The page loads nothing from other hosts and sets no cookies.

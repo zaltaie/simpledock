@@ -168,7 +168,7 @@ private struct DockHover: ViewModifier {
                         .fixedSize()
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
-                        .background(.regularMaterial, in: Capsule())
+                        .glassSurface(in: Capsule())
                         .offset(y: -size * 0.12 - 28)
                         .transition(.opacity)
                         .allowsHitTesting(false)

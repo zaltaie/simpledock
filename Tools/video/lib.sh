@@ -7,14 +7,14 @@ V=${DOCKBUDDY_VIDEO_DIR:-$HOME/.dockbuddy-video}    # the test copy and its sand
 # No apostrophes inside a ${...:?...} message: bash reads one as an open quote and swallows the lines after it.
 DISPLAY_ID=${DOCKBUDDY_VIDEO_DISPLAY:?set DOCKBUDDY_VIDEO_DISPLAY to the ID that vdisplay16x9 prints}
 LEFT=${DOCKBUDDY_VIDEO_LEFT:--1920}                 # left edge of the virtual display, in global points
-BIN="$V/Dock Buddy.app/Contents/MacOS/DockBuddy"
+BIN="$V/SimpleDock.app/Contents/MacOS/SimpleDock"
 [ -x "$BIN" ] || { echo "no test copy at $BIN" >&2; exit 1; }   # an empty pattern would make pkill -f match everything
 stamp() { perl -MTime::HiRes=time -e 'printf "%.3f", time'; }
 mark() { echo "$(stamp) $*" >> "$LOG"; }
 launch() { # sandbox appearance
   pkill -f "$BIN" 2>/dev/null; sleep 1
   for try in 1 2 3; do
-    open -g -n "$V/Dock Buddy.app" --env DOCKBUDDY_SANDBOX="$V/$1" --env DOCKBUDDY_APPEARANCE="$2" --env DYLD_INSERT_LIBRARIES="$V/stage.dylib"
+    open -g -n "$V/SimpleDock.app" --env DOCKBUDDY_SANDBOX="$V/$1" --env DOCKBUDDY_APPEARANCE="$2" --env DYLD_INSERT_LIBRARIES="$V/stage.dylib"
     sleep 3; PID=$(pgrep -f "$BIN" | head -1); [ -n "$PID" ] && break
   done
   echo "$PID" > "$T/work/pid.txt"; "$T/work/ui" setframe "$PID" $((LEFT + 370)) 190 1180 760 >/dev/null; sleep 0.8

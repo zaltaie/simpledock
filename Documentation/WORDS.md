@@ -4,7 +4,7 @@ Buttons and menu items use title case; settings rows and footers use sentence ca
 
 | Use | Not | Means |
 |---|---|---|
-| Dock Buddy | Dock Folders (old name), DockBuddy, Buddy (alone) | The app |
+| SimpleDock | Dock Buddy and Dock Folders (old names), Simple Dock, Simpledock, Buddy | The app. One word, capital S and D (Documentation/BRAND.md) |
 | Apply | Save, Commit, Sync | Write your edits to the real Dock (restarts it) |
 | Revert | Discard, Undo All | Drop edits that aren't applied yet |
 | Delete Folder | Remove Folder, Trash Folder | The folder goes; its hidden apps return to the Dock |
@@ -28,15 +28,15 @@ Buttons and menu items use title case; settings rows and footers use sentence ca
 | Applying… | Saving…, Working…, Please wait | The welcome's Apply button while your folders are written |
 | Apply changes automatically | Auto-save, Live mode | The setting: your Dock updates a moment after each change; off, changes wait for Apply |
 | Not Now | Skip, Later | Leave onboarding without changing anything |
-| Menu bar | Top bar, Status bar, Tray | Where Dock Buddy's icon sits; clicking it opens your folders |
+| Menu bar | Top bar, Status bar, Tray | Where SimpleDock's icon sits; clicking it opens your folders |
 | General, Folders, Menu Bar | Preferences, Options, Advanced | The three panes of Settings; a path names the pane: Settings → General → Updates |
 | Show in menu bar | Pin, Add to Menu Bar | A folder's switch: it appears in the menu bar panel. Beside Show in Dock; a folder can have either or both |
 | Menu bar only / Not shown | Hidden, Off | A folder's summary when it isn't in the Dock: in the menu bar, or nowhere |
-| Open at login | Launch at startup, Autostart | The setting: macOS opens Dock Buddy when you log in |
+| Open at login | Launch at startup, Autostart | The setting: macOS opens SimpleDock when you log in |
 | Hide Suggestion | Dismiss, Ignore, Don’t Suggest | Stop offering one suggestion; undoable. The ✕ on a sidebar row under the pointer, a swipe, or right-click |
 | Show Suggestions / Show suggestions | Suggest Folders, Recommendations On | Whether suggestions show at all: the View menu item and the switch in Settings → Folders. Hide Suggestions (the eye on the Suggestions header) turns it off |
 | Show Hidden Suggestions | Reset Suggestions, Unhide | Offer hidden suggestions and removed apps again |
 | New Folder (an unnamed folder’s name) | Untitled, Folder | What a folder with an empty name shows, and what Apply names it |
-| Helper | Script, Tool, Add-on, Extension | Mac App Store edition: the short script you install once so Dock Buddy can show and update your Dock |
+| Helper | Script, Tool, Add-on, Extension | Mac App Store edition: the short script you install once so SimpleDock can show and update your Dock |
 | Install Helper… | Enable, Allow, Grant Access, Set Up | The button that opens the save panel for the helper |
 | Connect to Your Dock | Permissions, Access Required | The title of the step and the card that ask for the helper |

@@ -1,11 +1,11 @@
 name: Suggest an idea
-description: Something you'd like Dock Buddy to do.
+description: Something you'd like SimpleDock to do.
 labels: ["enhancement"]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: What would you like Dock Buddy to do?
+      label: What would you like SimpleDock to do?
     validations:
       required: true
   - type: textarea

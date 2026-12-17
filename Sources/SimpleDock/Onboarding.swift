@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// First launch, four pages: what Dock Buddy does, the folders to keep, a look and Apply, then
+/// First launch, four pages: what SimpleDock does, the folders to keep, a look and Apply, then
 /// what changed and where things are. Every folder is made from apps already in your Dock: the
 /// suggested ones (the apps you open most stay out of them unless you say otherwise), or ones
 /// you build yourself, clicking the apps that go in each.
@@ -308,7 +308,7 @@ struct Onboarding: View {
     // MARK: 1. Welcome
 
     private var welcome: some View {
-        page(title: "Welcome to Dock Buddy", subtitle: "Folders for your Dock, so every app is easy to find.") {
+        page(title: "Welcome to SimpleDock", subtitle: "Folders for your Dock, so every app is easy to find.") {
             VStack(alignment: .leading, spacing: 20) {
                 Feature(icon: .folder, title: "A tidier Dock",  // copy-lint: ignore caps - a row heading; rows use sentence case, as System Settings does
                         detail: "Your apps go into folders. Nothing is moved or deleted.")
@@ -328,7 +328,7 @@ struct Onboarding: View {
 
     private var helper: some View {
         page(title: "Connect to Your Dock",
-             subtitle: "Dock Buddy uses a small helper to show and update your Dock. You install it once and can remove it in Settings.") {
+             subtitle: "SimpleDock uses a small helper to show and update your Dock. You install it once and can remove it in Settings.") {
             Text("Without it, your folders open from the menu bar.")
                 .font(.welcomeRowDetail)
                 .foregroundStyle(Color.ink2)

@@ -307,7 +307,7 @@ struct Launcher: View {
 
     private var footer: some View {
         HStack {
-            Button("Open Dock Buddy") {
+            Button("Open SimpleDock") {
                 openWindow(id: "main")
                 NSApp.activateNow()
                 dismiss()
@@ -318,7 +318,7 @@ struct Launcher: View {
             Menu("More", systemImage: "ellipsis.circle") {
                 SettingsButton()
                 Divider()
-                Button("Quit Dock Buddy") { NSApp.terminate(nil) }
+                Button("Quit SimpleDock") { NSApp.terminate(nil) }
             }
             .labelStyle(.iconOnly)
             .menuStyle(.borderlessButton)

@@ -109,7 +109,7 @@ struct DockFolder: Identifiable, Hashable {
     var savedName: String?
     var apps: [AppItem] = []
     var inDock = true
-    /// Shown in Dock Buddy's menu bar launcher. A folder can live in the Dock, the menu bar, or both.
+    /// Shown in SimpleDock's menu bar launcher. A folder can live in the Dock, the menu bar, or both.
     var inMenuBar = true
     var asStack = false
     var openAs: OpenAs = .grid

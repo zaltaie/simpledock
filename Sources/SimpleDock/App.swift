@@ -3,7 +3,7 @@ import ServiceManagement
 import SwiftUI
 
 @main
-struct DockBuddyApp: App {
+struct SimpleDockApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
     @AppStorage(Prefs.menuBarIcon, store: Prefs.store) private var menuBarIcon = MenuBarIcon.buddy
     @AppStorage(Prefs.showSuggestions, store: Prefs.store) private var showSuggestions = true
@@ -11,7 +11,7 @@ struct DockBuddyApp: App {
     @ObservedObject private var store = AppDelegate.store
 
     var body: some Scene {
-        Window("Dock Buddy", id: "main") {
+        Window("SimpleDock", id: "main") {
             ContentView()
                 .environmentObject(store)
                 .frame(minWidth: 860, minHeight: 600)
@@ -93,7 +93,7 @@ struct DockBuddyApp: App {
                 .environment(\.iconPixels, 128)
         } label: {
             menuBarIcon.image
-                .accessibilityLabel("Dock Buddy")
+                .accessibilityLabel("SimpleDock")
         }
         .menuBarExtraStyle(.window)
     }
@@ -258,7 +258,7 @@ private struct MenuBarSettings: View {
                         .accessibilityIdentifier("settings-login")
                 }
             } footer: {
-                Text(loginProblem ?? "Each folder has its own Show in menu bar switch. Dock Buddy stays in the menu bar after you close its window.")  // copy-lint: ignore length - two facts the menu bar changes, said once here
+                Text(loginProblem ?? "Each folder has its own Show in menu bar switch. SimpleDock stays in the menu bar after you close its window.")  // copy-lint: ignore length - two facts the menu bar changes, said once here
                     .foregroundStyle(.secondary)
             }
         }
@@ -280,7 +280,7 @@ private extension View {
     }
 }
 
-/// Dock Buddy as a login item, so the menu bar launcher is there after a restart.
+/// SimpleDock as a login item, so the menu bar launcher is there after a restart.
 @MainActor
 enum LoginItem {
     /// Only the installed app can open at login; a test run can't.
@@ -292,7 +292,7 @@ enum LoginItem {
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             return SMAppService.mainApp.status == .requiresApproval
-                ? "Allow Dock Buddy in System Settings > General > Login Items." : nil
+                ? "Allow SimpleDock in System Settings > General > Login Items." : nil
         } catch {
             return "Couldn’t change the login item. \(error.localizedDescription)"
         }
@@ -314,7 +314,7 @@ enum LoginItem {
 /// same text is in Documentation/PRIVACY.md.
 @MainActor private func showPrivacyPolicy() {
     let alert = NSAlert()
-    alert.messageText = "Dock Buddy Collects No Data"
+    alert.messageText = "SimpleDock Collects No Data"
     #if DIRECT   // the downloaded edition checks GitHub for updates (Settings → General → Updates)
     alert.informativeText = "No account, no analytics and no ads. Your folders and settings stay on this Mac and are never shared. It goes online only to check for updates, which you can turn off in Settings."  // copy-lint: ignore length - the privacy policy, in full (5.1.1(i))
     #else
@@ -329,16 +329,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The app's one store, made before the first window. The app's menus watch it too.
     static let store = Store(canAutoApply: true)
     var store: Store { Self.store }
-    /// Set when macOS started Dock Buddy to open an app from a Dock folder: no window then.
+    /// Set when macOS started SimpleDock to open an app from a Dock folder: no window then.
     private var startedToOpenApps = false
     private var launched = false
-    /// Apps from Dock folders that are still opening. Dock Buddy doesn't quit under them.
+    /// Apps from Dock folders that are still opening. SimpleDock doesn't quit under them.
     private var opening = 0
     private var appearance: NSKeyValueObservation?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DIRECT
-        // Not when Dock Buddy was only started to open an app from a Dock folder: it quits a
+        // Not when SimpleDock was only started to open an app from a Dock folder: it quits a
         // moment later, and a check cut short would still count as today's.
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
             guard let self, !self.startedToOpenApps else { return }
@@ -363,7 +363,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.store.updateOpeners()
             }
         }
-        // With folders in the menu bar, Dock Buddy keeps running there after its window closes,
+        // With folders in the menu bar, SimpleDock keeps running there after its window closes,
         // without an icon of its own in the Dock. Opening a window brings the icon back.
         let center = NotificationCenter.default
         center.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { [weak self] _ in
@@ -407,7 +407,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// An old opener clicked in a Dock folder (`AppOpener`, 1.2 and before; shortcuts open
-    /// without Dock Buddy, and old openers are swapped for them at launch): open it. When that's what started Dock
+    /// without SimpleDock, and old openers are swapped for them at launch): open it. When that's what started Dock
     /// Buddy, its window closes before it's drawn: SwiftUI has shown it by now.
     func application(_ application: NSApplication, open urls: [URL]) {
         for file in urls where AppOpener.isOld(file) {
@@ -424,7 +424,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Started only to open an app, Dock Buddy quits once it's open, unless it lives in the menu
+    /// Started only to open an app, SimpleDock quits once it's open, unless it lives in the menu
     /// bar or you've opened its window since.
     private func finishOpening() {
         guard launched, startedToOpenApps, opening == 0 else { return }
@@ -454,7 +454,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.windows.contains { ($0.isVisible || $0.isMiniaturized) && isAppWindow($0) }
     }
 
-    /// With its last folder out of the menu bar while no window is open, Dock Buddy would keep
+    /// With its last folder out of the menu bar while no window is open, SimpleDock would keep
     /// running with no icon anywhere and no way to reach it. It quits instead, as it does when
     /// its last window closes.
     private func quitIfUnreachable() {
@@ -463,7 +463,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.terminate(nil)
     }
 
-    /// With its menu bar icon gone and no window open, Dock Buddy would keep running with no
+    /// With its menu bar icon gone and no window open, SimpleDock would keep running with no
     /// way to reach it. Bring its window back instead.
     func showWindowIfUnreachable() {
         guard store.menuBarFolders.isEmpty, !hasAppWindow else { return }

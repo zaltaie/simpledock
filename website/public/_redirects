@@ -3,12 +3,12 @@
 
 # The Download buttons: the notarized DMG on the latest GitHub release. One for each kind of Mac:
 # /download is Apple silicon (most Macs), /download/intel is Intel.
-/download/intel   https://github.com/zaltaie/dock-buddy/releases/latest/download/Dock-Buddy-Intel.dmg   302
-/download   https://github.com/zaltaie/dock-buddy/releases/latest/download/Dock-Buddy.dmg   302
+/download/intel   https://github.com/zaltaie/simpledock/releases/latest/download/SimpleDock-Intel.dmg   302
+/download   https://github.com/zaltaie/simpledock/releases/latest/download/SimpleDock.dmg   302
 
 # Support: GitHub's "new issue" page with the bug, idea and question forms
-/issues     https://github.com/zaltaie/dock-buddy/issues/new/choose   302
-/github     https://github.com/zaltaie/dock-buddy   302
+/issues     https://github.com/zaltaie/simpledock/issues/new/choose   302
+/github     https://github.com/zaltaie/simpledock   302
 
-# Mac App Store: turn this on (remove the #) once Dock Buddy is live there
+# Mac App Store: turn this on (remove the #) once SimpleDock is live there
 # /app-store  https://apps.apple.com/app/id6844244443   302

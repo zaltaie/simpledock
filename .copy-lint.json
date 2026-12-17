@@ -19,7 +19,7 @@
     "Dock",
     "Finder",
     "Trash",
-    "Dock Buddy",
+    "SimpleDock",
     "Dock Folders",
     "Apply",
     "New Folder"
@@ -29,6 +29,14 @@
   "kinds": {},
   "fileLimits": {},
   "terms": [
+    {
+      "use": "SimpleDock",
+      "not": [
+        "Dock Buddy",
+        "Simple Dock"
+      ],
+      "why": "The app's name since 1.5 (Documentation/BRAND.md)."
+    },
     {
       "use": "Apply",
       "not": [
@@ -101,7 +109,7 @@
         "Status bar",
         "Tray"
       ],
-      "why": "Where Dock Buddy's icon sits."
+      "why": "Where SimpleDock's icon sits."
     },
     {
       "use": "Open at login",
@@ -109,7 +117,7 @@
         "Launch at startup",
         "Autostart"
       ],
-      "why": "macOS opens Dock Buddy when you log in."
+      "why": "macOS opens SimpleDock when you log in."
     }
   ],
   "banned": {},

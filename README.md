@@ -1,20 +1,20 @@
 <p align="center">
-  <img src="Documentation/media/icon.png" width="128" alt="Dock Buddy icon">
+  <img src="Documentation/media/icon.png" width="128" alt="SimpleDock icon">
 </p>
 
-<h1 align="center">Dock Buddy</h1>
+<h1 align="center">SimpleDock</h1>
 
 <p align="center">Folders for your Dock.</p>
 
 <p align="center">
-  <a href="https://github.com/zaltaie/dock-buddy/releases/latest/download/Dock-Buddy.dmg"><b>Download</b></a>
-  (<a href="https://github.com/zaltaie/dock-buddy/releases/latest/download/Dock-Buddy-Intel.dmg">Intel</a>) ·
-  <a href="https://dock-buddy.pages.dev">Website</a> ·
+  <a href="https://github.com/zaltaie/simpledock/releases/latest/download/SimpleDock.dmg"><b>Download</b></a>
+  (<a href="https://github.com/zaltaie/simpledock/releases/latest/download/SimpleDock-Intel.dmg">Intel</a>) ·
+  <a href="https://simpledock.pages.dev">Website</a> ·
   <a href="Documentation/GUIDE.md">Guide</a>
 </p>
 
 <p align="center">
-  <img src="Documentation/media/demo.gif" width="720" alt="A Dock of 30 apps becomes 15 icons as Dock Buddy sorts them into folders">
+  <img src="Documentation/media/demo.gif" width="720" alt="A Dock of 30 apps becomes 15 icons as SimpleDock sorts them into folders">
 </p>
 
 ## Features
@@ -31,7 +31,7 @@ Download, drag to Applications, open, click Apply. Needs macOS 13 or later. Down
 ## Build
 
 ```sh
-git clone https://github.com/zaltaie/dock-buddy.git && cd dock-buddy && ./build.sh --install
+git clone https://github.com/zaltaie/simpledock.git && cd simpledock && ./build.sh --install
 ```
 
 ## License

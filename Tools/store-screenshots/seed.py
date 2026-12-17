@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Seeds a test-mode folder for Dock Buddy's App Store captures.
+"""Seeds a test-mode folder for SimpleDock's App Store captures.
 
     python3 seed.py messy <dir>   a crowded Dock of Apple's own apps, no folders (the welcome)
     python3 seed.py tidy <dir>    the same apps tucked into folders, each with its own look
 
 Then run the debug build against it, so the real Dock is never touched:
-    DOCKBUDDY_SANDBOX=<dir> DOCKBUDDY_APPEARANCE=dark .build/debug/DockBuddy
+    DOCKBUDDY_SANDBOX=<dir> DOCKBUDDY_APPEARANCE=dark .build/debug/SimpleDock
 
 Only Apple's apps appear (no other company's icons in store art, 5.2.1): every other app on
 this Mac goes in the test settings' leftOutApps, so suggestions never offer it.

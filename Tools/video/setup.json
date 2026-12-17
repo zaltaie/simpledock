@@ -48,7 +48,7 @@
       "src": "work/dmg-still.png",
       "dur": 3.2,
       "cover_menubar": false,
-      "caption": "Drag Dock Buddy to Applications.",
+      "caption": "Drag SimpleDock to Applications.",
       "step": 1
     },
     {
@@ -120,9 +120,9 @@
     {
       "type": "end",
       "dur": 3.6,
-      "title": "Dock Buddy",
+      "title": "SimpleDock",
       "line": "Free. Open source. No data collected.",
-      "url": "github.com/zaltaie/dock-buddy"
+      "url": "github.com/zaltaie/simpledock"
     }
   ]
 }

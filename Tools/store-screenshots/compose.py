@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Dock Buddy's Mac App Store screenshots (2880 x 1800, RGB, no alpha) from real captures.
+"""Builds SimpleDock's Mac App Store screenshots (2880 x 1800, RGB, no alpha) from real captures.
 
     python3 compose.py <captures dir> <out dir>
 

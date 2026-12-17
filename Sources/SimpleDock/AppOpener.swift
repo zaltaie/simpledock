@@ -2,15 +2,15 @@ import AppKit
 
 /// An app in a Dock folder: a shortcut that wears the app's icon. It's a file location, macOS's
 /// own kind of shortcut (`.fileloc`, the extension hidden), so clicking it in the Dock has macOS
-/// open the app straight away, with no Dock Buddy in between. Symlinks and aliases would do
+/// open the app straight away, with no SimpleDock in between. Symlinks and aliases would do
 /// that too, but macOS draws its curved arrow on every one of them in a Dock folder; a file
 /// location with its own icon shows the app's icon alone.
 ///
 /// Inside is a property list: the app's address (`URL`, which macOS reads) and its bundle ID, so
 /// an app that moved is found again and its shortcut rewritten (`FolderDisk.entries`).
 ///
-/// Dock Buddy 1.2 and before wrote openers of its own type ('DBap'), which macOS opened with
-/// Dock Buddy. They're still read, opened (`open`) and swapped for shortcuts at launch.
+/// SimpleDock 1.2 and before wrote openers of its own type ('DBap'), which macOS opened with
+/// SimpleDock. They're still read, opened (`open`) and swapped for shortcuts at launch.
 enum AppOpener {
     static let fileExtension = "fileloc"
     /// The old openers: 'DBap', or the extension `dockbuddyapp`. Info.plist still declares them.
@@ -41,7 +41,7 @@ enum AppOpener {
         try FileManager.default.setAttributes([.extensionHidden: true], ofItemAtPath: file.path)
     }
 
-    /// A Dock Buddy opener from 1.2 or before, which opens through Dock Buddy.
+    /// A SimpleDock opener from 1.2 or before, which opens through SimpleDock.
     static func isOld(_ file: URL) -> Bool {
         let type = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.hfsTypeCode] as? NSNumber
         return type?.uint32Value == oldTypeCode
@@ -77,7 +77,7 @@ enum AppOpener {
         return (app, isShortcut)
     }
 
-    /// Opens the app an old opener stands for: a click on one that Dock Buddy hasn't swapped yet.
+    /// Opens the app an old opener stands for: a click on one that SimpleDock hasn't swapped yet.
     @MainActor static func open(_ file: URL, then done: @escaping @MainActor () -> Void) {
         // Only ever an app: an opener is a file anyone could write, naming any path.
         guard let app = app(of: file), app.pathExtension == "app" else { return done() }
@@ -98,7 +98,7 @@ enum AppOpener {
         alert.messageText = exists ? "\(AppInfo.name(app)) Can’t Be Opened" : "\(AppInfo.name(app)) Isn’t on This Mac"
         alert.informativeText = exists
             ? "Try opening it from Finder."
-            : "It may have been moved to the Trash. Remove it from its folder in Dock Buddy."
+            : "It may have been moved to the Trash. Remove it from its folder in SimpleDock."
         alert.addButton(withTitle: "Done")
         alert.runModal()
     }

@@ -1,14 +1,14 @@
 #!/bin/zsh
-# Builds "Dock Buddy.app".
-#   ./build.sh             build/Dock Buddy.app, for use on this Mac or outside the store
+# Builds "SimpleDock.app".
+#   ./build.sh             build/SimpleDock.app, for use on this Mac or outside the store
 #   ./build.sh --install   and copy it to /Applications
-#   ./build.sh --store     build/store/Dock Buddy.app: the Mac App Store edition (App Sandbox)
+#   ./build.sh --store     build/store/SimpleDock.app: the Mac App Store edition (App Sandbox)
 #   ./build.sh --testflight  archive the Mac App Store edition with Xcode and upload it to App Store
 #                          Connect for TestFlight (signs with the account in Xcode → Settings → Accounts).
 #                          Raise CURRENT_PROJECT_VERSION in Resources/Version.xcconfig first.
 #   ./build.sh --dmg       the two downloads to share, one for each kind of Mac:
-#                            build/Dock-Buddy.dmg        Apple silicon (M1 and later)
-#                            build/Dock-Buddy-Intel.dmg  Intel
+#                            build/SimpleDock.dmg        Apple silicon (M1 and later)
+#                            build/SimpleDock-Intel.dmg  Intel
 #                          Each holds only its Mac's code. The edition people download (no sandbox, no
 #                          helper, updates itself with Sparkle), signed with the team's Developer ID
 #                          and notarized by Apple, so it opens on macOS 13 or later without a warning.
@@ -46,35 +46,35 @@ if (( TESTFLIGHT )); then
   # (it makes both if they're missing), builds the .pkg and uploads it.
   command -v xcodegen >/dev/null || { echo "Needs XcodeGen: brew install xcodegen" >&2; exit 1; }
   xcodegen generate --quiet
-  ARCHIVE="build/DockBuddy-$VERSION-$BUILD.xcarchive"
+  ARCHIVE="build/SimpleDock-$VERSION-$BUILD.xcarchive"
   rm -rf "$ARCHIVE" build/export
-  xcodebuild -project DockBuddy.xcodeproj -scheme DockBuddy -configuration Release \
+  xcodebuild -project SimpleDock.xcodeproj -scheme SimpleDock -configuration Release \
     -destination 'generic/platform=macOS' -archivePath "$ARCHIVE" -allowProvisioningUpdates -quiet archive
   xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist Resources/ExportOptions.plist \
     -exportPath build/export -allowProvisioningUpdates
-  echo "Uploaded Dock Buddy $VERSION ($BUILD). It shows in TestFlight once App Store Connect has processed it."
+  echo "Uploaded SimpleDock $VERSION ($BUILD). It shows in TestFlight once App Store Connect has processed it."
   exit 0
 fi
 
-REPO=zaltaie/dock-buddy
+REPO=zaltaie/simpledock
 SPARKLE_BIN=build/SourcePackages/artifacts/sparkle/Sparkle/bin
 
 # The two downloads: Apple silicon keeps the name every link already uses; Intel has its own.
 ARCHS_BUILT=(arm64 x86_64)
-dmg_for() { [[ "$1" == arm64 ]] && echo build/Dock-Buddy.dmg || echo build/Dock-Buddy-Intel.dmg; }
+dmg_for() { [[ "$1" == arm64 ]] && echo build/SimpleDock.dmg || echo build/SimpleDock-Intel.dmg; }
 kind_of() { [[ "$1" == arm64 ]] && echo "Apple silicon" || echo "Intel"; }
 
 if (( DMG )); then
-  # DockBuddyDirect (project.yml): the same code without the App Sandbox, plus Sparkle. Built once
+  # SimpleDockDirect (project.yml): the same code without the App Sandbox, plus Sparkle. Built once
   # for each kind of Mac, so each download carries half the code (project.yml thins Sparkle too).
   command -v xcodegen >/dev/null || { echo "Needs XcodeGen: brew install xcodegen" >&2; exit 1; }
   xcodegen generate --quiet
-  rm -rf build/direct build/notarized build/dmg build/Dock-Buddy.dmg build/Dock-Buddy-Intel.dmg
+  rm -rf build/direct build/notarized build/dmg build/SimpleDock.dmg build/SimpleDock-Intel.dmg
   for arch in $ARCHS_BUILT; do
-    ARCHIVE="build/DockBuddy-$VERSION-$BUILD-direct-$arch.xcarchive"
+    ARCHIVE="build/SimpleDock-$VERSION-$BUILD-direct-$arch.xcarchive"
     rm -rf "$ARCHIVE"
     echo "Building for $(kind_of $arch)…"
-    xcodebuild -project DockBuddy.xcodeproj -scheme DockBuddyDirect -configuration Release \
+    xcodebuild -project SimpleDock.xcodeproj -scheme SimpleDockDirect -configuration Release \
       -destination 'generic/platform=macOS' -archivePath "$ARCHIVE" \
       -clonedSourcePackagesDirPath build/SourcePackages -allowProvisioningUpdates -quiet archive \
       ARCHS="$arch" ONLY_ACTIVE_ARCH=NO
@@ -86,13 +86,13 @@ if (( DMG )); then
   done
   echo "Waiting for Apple to notarize both (usually a few minutes, longer the first time)…"
   for arch in $ARCHS_BUILT; do
-    ARCHIVE="build/DockBuddy-$VERSION-$BUILD-direct-$arch.xcarchive"
+    ARCHIVE="build/SimpleDock-$VERSION-$BUILD-direct-$arch.xcarchive"
     for try in {1..120}; do
       xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "build/notarized/$arch" >/dev/null 2>&1 && break
       (( try == 120 )) && { echo "Not notarized after an hour. Check Xcode → Window → Organizer." >&2; exit 1; }
       sleep 30
     done
-    NOTARIZED="build/notarized/$arch/Dock Buddy.app"
+    NOTARIZED="build/notarized/$arch/SimpleDock.app"
     xcrun stapler validate "$NOTARIZED"
     spctl --assess --type execute "$NOTARIZED"
     # Every binary inside, Sparkle's included, holds this Mac's code and nothing else.
@@ -105,7 +105,7 @@ if (( DMG )); then
     Tools/dmg/make-dmg.sh "$NOTARIZED" "$(dmg_for $arch)" >/dev/null
     echo "Built $(dmg_for $arch) for $(kind_of $arch) Macs ($(du -h "$(dmg_for $arch)" | cut -f1))"
   done
-  echo "Dock Buddy $VERSION, build $BUILD, notarized. Publish both: ./build.sh --release"
+  echo "SimpleDock $VERSION, build $BUILD, notarized. Publish both: ./build.sh --release"
   exit 0
 fi
 
@@ -117,9 +117,9 @@ if (( RELEASE )); then
     # Each DMG must hold this version, for its own kind of Mac, or copies would be told about the wrong one.
     MOUNT="$(mktemp -d)"
     hdiutil attach -nobrowse -readonly -mountpoint "$MOUNT" "$DMG_FILE" >/dev/null
-    INSIDE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$MOUNT/Dock Buddy.app/Contents/Info.plist")"
-    FEED="$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$MOUNT/Dock Buddy.app/Contents/Info.plist" 2>/dev/null || true)"
-    CODE="$(lipo -archs "$MOUNT/Dock Buddy.app/Contents/MacOS/Dock Buddy")"
+    INSIDE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$MOUNT/SimpleDock.app/Contents/Info.plist")"
+    FEED="$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$MOUNT/SimpleDock.app/Contents/Info.plist" 2>/dev/null || true)"
+    CODE="$(lipo -archs "$MOUNT/SimpleDock.app/Contents/MacOS/SimpleDock")"
     hdiutil detach "$MOUNT" >/dev/null
     [[ "$INSIDE" == "$BUILD" ]] || { echo "$DMG_FILE holds build $INSIDE, not $BUILD: run ./build.sh --dmg again" >&2; exit 1; }
     [[ -n "$FEED" ]] || { echo "The app in $DMG_FILE has no update feed: build it with ./build.sh --dmg" >&2; exit 1; }
@@ -148,10 +148,10 @@ if (( RELEASE )); then
 <?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
-    <title>Dock Buddy</title>
+    <title>SimpleDock</title>
     <link>https://github.com/$REPO</link>
     <item>
-      <title>Dock Buddy $VERSION</title>
+      <title>SimpleDock $VERSION</title>
       <pubDate>$PUBDATE</pubDate>
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
@@ -159,27 +159,27 @@ if (( RELEASE )); then
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
       <sparkle:fullReleaseNotesLink>https://github.com/$REPO/releases</sparkle:fullReleaseNotesLink>
       <description><![CDATA[<ul>$NOTES_HTML</ul>]]></description>
-      <enclosure url="https://github.com/$REPO/releases/download/$TAG/Dock-Buddy.dmg" $SIGNATURE_ARM type="application/octet-stream"/>
+      <enclosure url="https://github.com/$REPO/releases/download/$TAG/SimpleDock.dmg" $SIGNATURE_ARM type="application/octet-stream"/>
     </item>
     <item>
-      <title>Dock Buddy $VERSION</title>
+      <title>SimpleDock $VERSION</title>
       <pubDate>$PUBDATE</pubDate>
       <sparkle:version>$BUILD</sparkle:version>
       <sparkle:shortVersionString>$VERSION</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
       <sparkle:fullReleaseNotesLink>https://github.com/$REPO/releases</sparkle:fullReleaseNotesLink>
       <description><![CDATA[<ul>$NOTES_HTML</ul>]]></description>
-      <enclosure url="https://github.com/$REPO/releases/download/$TAG/Dock-Buddy-Intel.dmg" $SIGNATURE_INTEL type="application/octet-stream"/>
+      <enclosure url="https://github.com/$REPO/releases/download/$TAG/SimpleDock-Intel.dmg" $SIGNATURE_INTEL type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
 XML
   xmllint --noout build/appcast.xml
   gh release create "$TAG" "$(dmg_for arm64)" "$(dmg_for x86_64)" build/appcast.xml -R "$REPO" --target main \
-    --title "Dock Buddy $VERSION" --notes-file "$NOTES"
+    --title "SimpleDock $VERSION" --notes-file "$NOTES"
   echo "Released $TAG:"
-  echo "  Apple silicon  https://github.com/$REPO/releases/latest/download/Dock-Buddy.dmg"
-  echo "  Intel          https://github.com/$REPO/releases/latest/download/Dock-Buddy-Intel.dmg"
+  echo "  Apple silicon  https://github.com/$REPO/releases/latest/download/SimpleDock.dmg"
+  echo "  Intel          https://github.com/$REPO/releases/latest/download/SimpleDock-Intel.dmg"
   exit 0
 fi
 
@@ -187,20 +187,20 @@ fi
 # disk and SwiftUI, not on its own code, and -Osize makes the binary a tenth smaller.
 ARCHS=(--arch arm64 --arch x86_64 -Xswiftc -Osize)
 swift build -c release $ARCHS
-BIN="$(swift build -c release $ARCHS --show-bin-path)/DockBuddy"
+BIN="$(swift build -c release $ARCHS --show-bin-path)/SimpleDock"
 
 OUT=build; (( STORE )) && OUT=build/store
-APP="$OUT/Dock Buddy.app"
+APP="$OUT/SimpleDock.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN" "$APP/Contents/MacOS/DockBuddy"
-strip "$APP/Contents/MacOS/DockBuddy"   # symbols are for the debugger: 8.8 MB → 3 MB, as Xcode's archive strips
+cp "$BIN" "$APP/Contents/MacOS/SimpleDock"
+strip "$APP/Contents/MacOS/SimpleDock"   # symbols are for the debugger: 8.8 MB → 3 MB, as Xcode's archive strips
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/PrivacyInfo.xcprivacy "$APP/Contents/Resources/"   # collects nothing, tracks no one
 # Info.plist names Xcode build settings; fill them in. local.dockbuddy keeps the settings of the
 # copy you've been running; the store's identifier is com.zaltaie.dockbuddy (project.yml).
 /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier ${BUNDLE_ID:-local.dockbuddy}" \
-  -c "Set :CFBundleExecutable DockBuddy" -c "Set :CFBundleShortVersionString $VERSION" \
+  -c "Set :CFBundleExecutable SimpleDock" -c "Set :CFBundleShortVersionString $VERSION" \
   -c "Set :CFBundleVersion $BUILD" "$APP/Contents/Info.plist"
 
 # The icon is an Icon Composer document (open Resources/AppIcon.icon in Icon Composer to edit it).
@@ -224,8 +224,8 @@ if (( STORE )); then
   codesign --force --sign "${SIGN_APP:--}" --entitlements "$ENT" "$APP"
   echo "Built $APP (App Sandbox)"
   if [[ -n "${SIGN_INSTALLER:-}" ]]; then
-    productbuild --component "$APP" /Applications --sign "$SIGN_INSTALLER" "$OUT/Dock Buddy.pkg"
-    echo "Built $OUT/Dock Buddy.pkg: upload it with Transporter or xcrun altool"
+    productbuild --component "$APP" /Applications --sign "$SIGN_INSTALLER" "$OUT/SimpleDock.pkg"
+    echo "Built $OUT/SimpleDock.pkg: upload it with Transporter or xcrun altool"
   fi
 else
   codesign --force --sign - "$APP"
@@ -233,8 +233,9 @@ else
 fi
 
 if (( INSTALL )); then
-  pkill -x DockBuddy 2>/dev/null || true
-  rm -rf "/Applications/Dock Buddy.app"
+  pkill -x SimpleDock 2>/dev/null || true
+  pkill -x "Dock Buddy" 2>/dev/null || true
+  rm -rf "/Applications/SimpleDock.app" "/Applications/Dock Buddy.app"   # the app's name before 1.5
   cp -R "$APP" /Applications/
-  echo "Installed /Applications/Dock Buddy.app"
+  echo "Installed /Applications/SimpleDock.app"
 fi

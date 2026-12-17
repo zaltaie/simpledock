@@ -1,4 +1,4 @@
-/* Dock Buddy website: the scroll story.
+/* SimpleDock website: the scroll story.
  *
  * A Dock crowded with 24 apps sorts itself as you scroll: each app jumps into its folder, the
  * Dock closes up behind it, and at the end the Productivity folder opens above the Dock.
@@ -23,7 +23,7 @@
   };
 
   var KEEP = ["finder", "safari", "photos"];         // stay in the Dock
-  var FOLDERS = [                                   // the folders, in Dock order, named as Dock Buddy names them
+  var FOLDERS = [                                   // the folders, in Dock order, named as SimpleDock names them
     { name: "Social",        apps: ["messages", "mail", "facetime", "contacts"] },
     { name: "Productivity",  apps: ["calendar", "notes", "reminders", "freeform", "textedit", "preview"] },
     { name: "Entertainment", apps: ["music", "tv", "podcasts", "news", "games"] },

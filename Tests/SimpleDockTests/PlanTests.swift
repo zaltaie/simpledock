@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import DockBuddy
+@testable import SimpleDock
 
 extension Store {
     /// A store over a made-up Dock: twelve apps every Mac has, a spacer among them, and the
@@ -158,7 +158,7 @@ struct PlanTests {
 
     /// Writes only in a temporary folder, never in ~/Dock Folders.
     @Test func syncAddsRenamesAndRemovesOpeners() throws {
-        let base = FileManager.default.temporaryDirectory.appending(path: "DockBuddyTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        let base = FileManager.default.temporaryDirectory.appending(path: "SimpleDockTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: base) }
         let name = "Sync Test"
         let dir = base.appending(path: name, directoryHint: .isDirectory)
@@ -186,10 +186,10 @@ struct PlanTests {
         #expect(try FileManager.default.contentsOfDirectory(atPath: base.path) == ["sync test"])
     }
 
-    /// A folder's apps are shortcuts macOS opens itself, without Dock Buddy, and not links:
+    /// A folder's apps are shortcuts macOS opens itself, without SimpleDock, and not links:
     /// macOS draws an arrow on every link in a Dock folder.
-    @Test func shortcutsOpenTheirAppsWithoutDockBuddy() throws {
-        let dir = FileManager.default.temporaryDirectory.appending(path: "DockBuddyTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+    @Test func shortcutsOpenTheirAppsWithoutSimpleDock() throws {
+        let dir = FileManager.default.temporaryDirectory.appending(path: "SimpleDockTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: dir) }
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let notes = URL(fileURLWithPath: "/System/Applications/Notes.app")
@@ -216,9 +216,9 @@ struct PlanTests {
         #expect(AppOpener.app(of: notAnApp) == nil)
     }
 
-    /// Dock Buddy 1.2's openers opened through Dock Buddy. A sync swaps them for shortcuts.
+    /// SimpleDock 1.2's openers opened through SimpleDock. A sync swaps them for shortcuts.
     @Test func syncSwapsOldOpenersForShortcuts() throws {
-        let base = FileManager.default.temporaryDirectory.appending(path: "DockBuddyTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        let base = FileManager.default.temporaryDirectory.appending(path: "SimpleDockTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: base) }
         let name = "Old Openers"
         let dir = base.appending(path: name, directoryHint: .isDirectory)
@@ -240,7 +240,7 @@ struct PlanTests {
 
     /// Folders written before shortcuts hold links. A sync swaps them, and never touches the app.
     @Test func syncSwapsLinksForOpeners() throws {
-        let base = FileManager.default.temporaryDirectory.appending(path: "DockBuddyTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        let base = FileManager.default.temporaryDirectory.appending(path: "SimpleDockTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: base) }
         let name = "Old Folder"
         let dir = base.appending(path: name, directoryHint: .isDirectory)

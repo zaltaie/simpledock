@@ -1,10 +1,10 @@
 # Contributing
 
-Thanks for helping with Dock Buddy.
+Thanks for helping with SimpleDock.
 
 ## Report a bug or ask for something
 
-Open an [issue](https://github.com/zaltaie/dock-buddy/issues/new/choose). Say what you did, what happened and your macOS version. Issues are public, so leave out anything private.
+Open an [issue](https://github.com/zaltaie/simpledock/issues/new/choose). Say what you did, what happened and your macOS version. Issues are public, so leave out anything private.
 
 ## Send a change
 
@@ -15,4 +15,4 @@ Open an [issue](https://github.com/zaltaie/dock-buddy/issues/new/choose). Say wh
 
 ## License of your change
 
-Dock Buddy is under the [GPL-3.0](LICENSE). A Mac App Store edition is built from the same code, and Apple's store terms don't fit the GPL alone. So when you send a pull request, you agree that your change is under the GPL-3.0 and that the maintainer may also ship it in the Mac App Store edition.
+SimpleDock is under the [GPL-3.0](LICENSE). A Mac App Store edition is built from the same code, and Apple's store terms don't fit the GPL alone. So when you send a pull request, you agree that your change is under the GPL-3.0 and that the maintainer may also ship it in the Mac App Store edition.

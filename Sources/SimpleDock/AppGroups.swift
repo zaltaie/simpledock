@@ -1,7 +1,7 @@
 import CoreServices
 import Foundation
 
-/// The kinds Dock Buddy groups apps by, after the iOS App Library: a few broad groups
+/// The kinds SimpleDock groups apps by, after the iOS App Library: a few broad groups
 /// instead of the App Store's two dozen categories, so a folder holds enough to be worth it.
 enum AppGroup: String, CaseIterable, Sendable {
     case web = "Web"
@@ -232,7 +232,7 @@ struct AppCatalog: Sendable {
     static func scan(now: Date = .now) -> AppCatalog {
         let own = Bundle.main.bundleIdentifier?.lowercased()
         let entries: [Entry] = AppInfo.installed().compactMap { url in
-            // Dock Buddy itself (any edition) never goes in a folder.
+            // SimpleDock itself (any edition) never goes in a folder.
             guard let bundle = Bundle(url: url), let id = bundle.bundleIdentifier?.lowercased(),
                   id != own, !id.contains("dockbuddy") else { return nil }
             let info = bundle.infoDictionary ?? [:]

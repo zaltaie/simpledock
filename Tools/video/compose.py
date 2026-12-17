@@ -703,7 +703,7 @@ def end_frames(job, seg, n):
     """The icon top left; the name huge, a line and the address bottom left. One left edge."""
     W, H, fps, M = job.W, job.H, job.fps, int(job.cfg["margin"])
     bg, ink = card_colors(job, seg)
-    title = str(seg.get("title", "Dock Buddy"))
+    title = str(seg.get("title", "SimpleDock"))
     line = str(seg.get("line", ""))
     url = str(seg.get("url", ""))
 

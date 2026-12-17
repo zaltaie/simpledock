@@ -74,7 +74,7 @@ final class Store: ObservableObject {
     /// The window's, so Edit > Undo takes back edits that aren't applied yet.
     var undoManager: UndoManager?
     private var lastEdit: (action: String, at: Date)?
-    /// Checks for changes made in the Dock or in Finder every 2 seconds, only while Dock Buddy
+    /// Checks for changes made in the Dock or in Finder every 2 seconds, only while SimpleDock
     /// is the front app. With another app in front it doesn't run, so it never wakes the Mac.
     private var timer: Timer?
     /// When the Dock and the folders last changed, as of the last read (`DockPrefs.changes`).
@@ -985,7 +985,7 @@ final class Store: ObservableObject {
         // Nothing else is written either, and you're told, rather than folders made that the
         // Dock never shows.
         if reachesDock && now == nil {
-            errorMessage = "Dock Buddy couldn’t read your Dock’s settings, so nothing changed. Try again."
+            errorMessage = "SimpleDock couldn’t read your Dock’s settings, so nothing changed. Try again."
             return
         }
         base = now ?? DockState()
@@ -996,7 +996,7 @@ final class Store: ObservableObject {
         let backup = touchesDock ? read.flatMap(DockPrefs.backup) : nil
         // No copy to go back to, no change.
         if touchesDock && backup == nil {
-            errorMessage = "Dock Buddy couldn’t keep a copy of your Dock first, so nothing changed. Try again."
+            errorMessage = "SimpleDock couldn’t keep a copy of your Dock first, so nothing changed. Try again."
             return
         }
         applying = true
@@ -1129,7 +1129,7 @@ final class Store: ObservableObject {
         // The copy is only used up once the Dock really is back as it was.
         guard let old = DockPrefs.saved(in: latest), let now = DockPrefs.read(),
               DockPrefs.write(Self.restored(old, over: now, folders: FolderDisk.scan(), meta: FolderDisk.readMeta())) else {
-            errorMessage = "Dock Buddy couldn’t restore your Dock, so nothing changed. Try again."
+            errorMessage = "SimpleDock couldn’t restore your Dock, so nothing changed. Try again."
             return
         }
         DockPrefs.restartDock()
@@ -1234,7 +1234,7 @@ final class Store: ObservableObject {
 /// The helper couldn't write the Dock's settings. Apply stops before the Dock restarts, and
 /// your changes stay waiting, so Apply can try again.
 struct DockNotWritten: LocalizedError {
-    var errorDescription: String? { "Dock Buddy couldn’t write your Dock’s settings. Try again." }
+    var errorDescription: String? { "SimpleDock couldn’t write your Dock’s settings. Try again." }
 }
 
 struct Moment: Equatable {

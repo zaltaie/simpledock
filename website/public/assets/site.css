@@ -1,9 +1,9 @@
-/* Dock Buddy website.
+/* SimpleDock website.
    No trackers, no cookies, nothing loaded from other hosts. One self-hosted font (Archivo, OFL)
    for the big type; everything else uses the Mac's own font.
 
-   Colors are roles. Orange means "Dock Buddy / do this": buttons, the CTA band, the big
-   counter. Text on orange is always ink (6.4:1), never white. */
+   Colors are roles. Violet means "SimpleDock / do this": buttons, the CTA band, the big
+   counter. Text on violet is always white (5.7:1). */
 
 @font-face {
   font-family: "Archivo";
@@ -23,11 +23,11 @@
   --ink-3: #76767c;          /* 4.6:1 on --bg: small print only */
   --line: rgba(0, 0, 0, 0.1);
 
-  --orange: #ff6a21;         /* the icon's orange: button and band fill */
-  --orange-hover: #ff7d3d;
-  --on-orange: #141414;      /* 6.4:1 on --orange */
-  --orange-ink: #e4520a;     /* orange as big text on --bg: 3.6:1, display sizes only */
-  --ring: #e4520a;
+  --accent: #5b4fe6;         /* the one accent, the icon's violet: button and band fill (Documentation/BRAND.md) */
+  --accent-hover: #6a5ff0;   /* white on it: 4.7:1 */
+  --on-accent: #ffffff;      /* 5.7:1 on --accent */
+  --accent-ink: #4f43d9;     /* violet as text on --bg: 6.7:1 */
+  --ring: #4f43d9;
 
   /* The demo Dock: frosted glass on a plain desktop, as in the app's own preview */
   --desk: #ffffff;
@@ -60,8 +60,8 @@
     --ink-3: #8c8c93;        /* 6.0:1 on --bg */
     --line: rgba(255, 255, 255, 0.12);
 
-    --orange-ink: #ff7a3a;   /* 7.9:1 on --bg */
-    --ring: #ff7a3a;
+    --accent-ink: #a59dff;   /* 8.3:1 on --bg */
+    --ring: #a59dff;
 
     --desk: #0b0b0c;
     --dock-fill: rgba(44, 44, 48, 0.72);
@@ -100,7 +100,7 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 ol[role="list"], ul[role="list"] { list-style: none; padding: 0; }
 
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-color: var(--orange-ink); }
+a:hover { text-decoration-color: var(--accent-ink); }
 
 :focus-visible {
   outline: 3px solid var(--ring);
@@ -175,8 +175,8 @@ code, kbd {
   min-height: 52px;
   padding: 0 24px 0 20px;
   border-radius: 999px;
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -184,7 +184,7 @@ code, kbd {
   white-space: nowrap;
   transition: background-color var(--fast) var(--ease-out), transform 90ms var(--ease-out);
 }
-.button:hover { background: var(--orange-hover); }
+.button:hover { background: var(--accent-hover); }
 .button:active { transform: scale(0.97); }
 .button svg { width: 22px; height: 22px; flex: none; }
 
@@ -196,7 +196,7 @@ code, kbd {
 }
 .button--small svg { width: 17px; height: 17px; }
 
-.button--ink { background: var(--on-orange); color: #fff; }
+.button--ink { background: #141414; color: #fff; }
 .button--ink:hover { background: #2a2a2a; }
 
 .textlink {
@@ -204,7 +204,7 @@ code, kbd {
   text-decoration: none;
   color: var(--ink);
 }
-.textlink:hover { text-decoration: underline; text-decoration-color: var(--orange-ink); }
+.textlink:hover { text-decoration: underline; text-decoration-color: var(--accent-ink); }
 .textlink span { display: inline-block; transition: transform var(--fast) var(--ease-out); }
 .textlink:hover span { transform: translateX(3px); }
 
@@ -322,7 +322,7 @@ code, kbd {
   line-height: 0.8;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--orange-ink);
+  color: var(--accent-ink);
 }
 .count .label { display: block; margin-top: 10px; }
 
@@ -380,7 +380,7 @@ code, kbd {
   box-shadow: 0 0 0 2px var(--dock-fill);
 }
 
-/* A Dock Buddy folder: a frosted tile with its apps three across, drawn inside the same margin */
+/* A SimpleDock folder: a frosted tile with its apps three across, drawn inside the same margin */
 .folder::before {
   content: "";
   position: absolute;
@@ -534,7 +534,7 @@ code, kbd {
   font-weight: 800;
   font-size: clamp(56px, 6vw, 80px);
   line-height: 0.85;
-  color: var(--orange-ink);
+  color: var(--accent-ink);
 }
 .steps h3 {
   margin-top: 14px;
@@ -571,7 +571,7 @@ code, kbd {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
-.points svg { width: 30px; height: 30px; color: var(--orange-ink); }
+.points svg { width: 30px; height: 30px; color: var(--accent-ink); }
 .points h3 { margin-top: 14px; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
 .points p { margin-top: 6px; color: var(--ink-2); text-wrap: pretty; }
 
@@ -621,7 +621,7 @@ code, kbd {
   transition: transform 200ms var(--ease-out);
 }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq summary:hover { color: var(--orange-ink); }
+.faq summary:hover { color: var(--accent-ink); }
 .faq .answer {
   padding: 0 44px 24px 0;
   color: var(--ink-2);
@@ -632,8 +632,8 @@ code, kbd {
 
 /* The call to action: the one full-color moment */
 .cta {
-  background: var(--orange);
-  color: var(--on-orange);
+  background: var(--accent);
+  color: var(--on-accent);
   padding-block: clamp(80px, 12vw, 160px);
   overflow: hidden;
 }
@@ -646,8 +646,8 @@ code, kbd {
 .cta h2 { font-size: clamp(64px, 11vw, 168px); line-height: 0.86; }
 .cta .cta-side { display: grid; justify-items: start; gap: 16px; padding-bottom: 10px; }
 .cta .cta-side p { font-weight: 600; }
-.cta .label { color: var(--on-orange); opacity: 0.8; }
-.cta :focus-visible { outline-color: var(--on-orange); }
+.cta .label { color: var(--on-accent); opacity: 0.8; }
+.cta :focus-visible { outline-color: var(--on-accent); }
 
 @media (max-width: 760px) {
   .cta .wrap { grid-template-columns: 1fr; }

@@ -2,17 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "DockBuddy",
+    name: "SimpleDock",
     platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
-            name: "DockBuddy",
-            path: "Sources/DockBuddy",
+            name: "SimpleDock",
+            path: "Sources/SimpleDock",
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .testTarget(
-            name: "DockBuddyTests",
-            dependencies: ["DockBuddy"],
+            name: "SimpleDockTests",
+            dependencies: ["SimpleDock"],
             swiftSettings: [.swiftLanguageMode(.v5)]
         )
     ]

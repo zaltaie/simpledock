@@ -1,5 +1,17 @@
 # Decisions
 
+## 2026-12-16: SimpleDock, a lavender folder with a pixel face
+
+The owner: "Improve icon design to use layers and simplified. Rename dock buddy to a different name implement easier Liquid Glass design and brand guidelines", then, from the options, "get more inspiration from early Apple icon design", "Shelf something vintage apple naming", "More dock folder … keep early Apple theme", "Keep the face", "Make it the vintage Mac folder too so it's clear" and "more colour more clear. Think arc".
+
+- **Name: SimpleDock** (picked over HyperFolder, FolderPad and DockStrip; earlier rounds offered Berth, Tray, Kept, Sorta, HyperShelf, SimpleShelf and ShelfWorks). Named after the early system apps (SimpleText). Checked against the Mac App Store and the web: no app uses it. DockWorks is taken.
+- **Icon: a classic tabbed folder in lavender with the face in square pixels, on a violet tile** (option M over a platinum tile and a coral-to-pink one). Three layers: the face (flat), the folder's front and its back with the tab (glass). `Tools/icon/make_icon.py` writes it and every PNG of it.
+- **The face stays** and takes the icon's look: square-pixel eyes and smile on the folder (`Buddy.swift`). Its eyes move half a pixel at a time.
+- **Brand guidelines** in `Documentation/BRAND.md`: name, icon, face, colour, type, glass, words. The website's accent and the DMG window go from orange to the icon's violet (contrast in the guide).
+- **Glass, one kit:** the two materials left outside `Compat.swift` (the Dock preview's name tags, the helper card) now use `glassSurface` and `dockSurface`, so all glass goes through one place.
+- **Renamed everywhere people see it**: the app (SimpleDock.app), the website (simpledock.pages.dev), the repo (zaltaie/simpledock), the DMGs (SimpleDock.dmg, SimpleDock-Intel.dmg), the docs, the targets and the module.
+- **Kept on purpose**, so installed copies, updates and saved files keep working: bundle ID `com.zaltaie.dockbuddy`, the settings domains, the opener file type (`com.zaltaie.dockbuddy.app-opener`, `dockbuddyapp`, `DockBuddyBundleID`), the helper script's name and text (a changed script counts as not installed), the update key's keychain account `dock-buddy`, `~/Dock Folders`, and the `DOCKBUDDY_*` test variables. Copies already installed find the update through GitHub's redirect from the old repo address. `./build.sh --install` removes an old `Dock Buddy.app`.
+
 ## 2026-12-09: Intel Macs back to Ventura, and a download for each kind of Mac
 
 The owner: "implement intel mac support since my macbook is older, i want it to be set up performance matches and speed, and lightwight", then "i got m4 mac mini with silicon, so i want two downloads and set ups". Their MacBook is Intel on macOS 13 Ventura.

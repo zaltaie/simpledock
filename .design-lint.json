@@ -11,9 +11,9 @@
     "*/Pods/*"
   ],
   "tokenFiles": [
-    "Sources/DockBuddy/FolderTile.swift",
-    "Sources/DockBuddy/Buddy.swift",
-    "Sources/DockBuddy/Theme.swift"
+    "Sources/SimpleDock/FolderTile.swift",
+    "Sources/SimpleDock/Buddy.swift",
+    "Sources/SimpleDock/Theme.swift"
   ],
   "spacing": [
     0,

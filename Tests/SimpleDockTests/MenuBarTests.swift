@@ -1,6 +1,6 @@
 import AppKit
 import Testing
-@testable import DockBuddy
+@testable import SimpleDock
 
 /// The menu bar launcher. Like the plan tests, these run over a made-up Dock
 /// (`Store.sample()`) and check what Apply *would* write.

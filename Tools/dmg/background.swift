@@ -3,23 +3,23 @@
 // make-dmg.sh does this on every build, so the art is never stale and no picture is checked in.
 // The window is 660 x 400 pt. Finder puts the icons' centres at the points in settings.py
 // (`app` and `applications` below must match them) and their names just under them, in black in
-// light mode and white in dark mode. So the band under the icons is one burnt orange,
-// #C8500A, that both read on: 4.6:1 against black and against white.
+// light mode and white in dark mode. So the band under the icons is one violet, #6E62EE,
+// that both read on: 4.6:1 against black and 4.5:1 against white.
 import AppKit
 import CoreText
 
 let size = CGSize(width: 660, height: 400)
-let app = CGPoint(x: 180, y: 205)            // settings.py: icon_locations["Dock Buddy.app"]
+let app = CGPoint(x: 180, y: 205)            // settings.py: icon_locations["SimpleDock.app"]
 let applications = CGPoint(x: 480, y: 205)   // settings.py: icon_locations["Applications"]
-let labelBand = 262.0...306.0                // where the names sit: flat #C8500A, no glow
+let labelBand = 262.0...306.0                // where the names sit: flat #6E62EE, no glow
 
 func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
     CGColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
             blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
 }
 
-// The icon's own colours (sampled from Documentation/media/icon.png).
-let cardBlue = rgb(0x5289F7), cardYellow = rgb(0xF7CB54), cardPink = rgb(0xEC5C8B)
+// The icon's own colours (Documentation/BRAND.md): its folder's three lavenders.
+let cardPale = rgb(0xF2F0FF), cardMid = rgb(0xD8D5FF), cardDeep = rgb(0xBDB8FF)
 
 func render(scale: CGFloat, to url: URL) {
     let w = Int(size.width * scale), h = Int(size.height * scale)
@@ -29,14 +29,14 @@ func render(scale: CGFloat, to url: URL) {
     // Draw in points with the origin at the top left, as Finder's icon positions are.
     ctx.translateBy(x: 0, y: CGFloat(h)); ctx.scaleBy(x: scale, y: -scale)
 
-    // 1. One orange, top to bottom: the brand orange above, deepening to the label band's
-    //    burnt orange where the icons stand, and a step deeper under it.
+    // 1. One violet, top to bottom: the icon's lighter violet above, deepening to the label
+    //    band's violet where the icons stand, and a step deeper under it.
     let stops: [(CGFloat, CGColor)] = [
-        (0, rgb(0xF0611C)),                       // white title on it: 3.3:1
-        (0.42, rgb(0xE85A18)),
-        (labelBand.lowerBound / size.height, rgb(0xC8500A)),
-        (labelBand.upperBound / size.height, rgb(0xC8500A)),
-        (1, rgb(0xA9440A)),
+        (0, rgb(0x8174F6)),                       // white title on it: 3.6:1
+        (0.42, rgb(0x776BF2)),
+        (labelBand.lowerBound / size.height, rgb(0x6E62EE)),
+        (labelBand.upperBound / size.height, rgb(0x6E62EE)),
+        (1, rgb(0x5B4FE6)),
     ]
     let base = CGGradient(colorsSpace: space, colors: stops.map(\.1) as CFArray, locations: stops.map(\.0))!
     ctx.drawLinearGradient(base, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
@@ -46,14 +46,14 @@ func render(scale: CGFloat, to url: URL) {
         ctx.saveGState()
         ctx.clip(to: CGRect(x: 0, y: 0, width: size.width, height: labelBand.lowerBound))
         let glow = CGGradient(colorsSpace: space,
-                              colors: [rgb(0xFFD9B0, 0.55), rgb(0xFFB774, 0.28), rgb(0xFF9A48, 0)] as CFArray,
+                              colors: [rgb(0xE6E2FF, 0.55), rgb(0xC9C3FF, 0.28), rgb(0xA79EFF, 0)] as CFArray,
                               locations: [0, 0.55, 1])!
         let c = CGPoint(x: centre.x, y: centre.y - 14)
         ctx.drawRadialGradient(glow, startCenter: c, startRadius: 0, endCenter: c, endRadius: 104, options: [])
         ctx.restoreGState()
     }
     // Fade the pools into the band rather than cutting them off.
-    let fade = CGGradient(colorsSpace: space, colors: [rgb(0xC8500A, 0), rgb(0xC8500A, 1)] as CFArray,
+    let fade = CGGradient(colorsSpace: space, colors: [rgb(0x6E62EE, 0), rgb(0x6E62EE, 1)] as CFArray,
                           locations: [0, 1])!
     ctx.drawLinearGradient(fade, start: CGPoint(x: 0, y: labelBand.lowerBound - 30),
                            end: CGPoint(x: 0, y: labelBand.lowerBound), options: [])
@@ -72,10 +72,10 @@ func render(scale: CGFloat, to url: URL) {
         }
     }
 
-    // 4. The arrow: three of the icon's tucked cards, tipping as they go, then a white arrow
-    //    to Applications. Each card has a thin white edge so pink and blue hold on orange.
+    // 4. The arrow: three small tiles in the folder's lavenders, tipping as they go, then a
+    //    white arrow to Applications. Each has a thin white edge to hold on the violet.
     let mid = (app.x + applications.x) / 2, y = app.y
-    for (i, (colour, turn)) in zip([cardBlue, cardYellow, cardPink], [-14.0, -5.0, 6.0]).enumerated() {
+    for (i, (colour, turn)) in zip([cardDeep, cardMid, cardPale], [-14.0, -5.0, 6.0]).enumerated() {
         let side = 9 + CGFloat(i) * 1.5
         let r = CGRect(x: -side / 2, y: -side / 2, width: side, height: side)
         let corner = side * 0.28
@@ -110,7 +110,7 @@ func render(scale: CGFloat, to url: URL) {
         CTLineDraw(line, ctx)
         ctx.restoreGState()
     }
-    text("Drag Dock Buddy to Applications", points: 22, weight: .semibold, centreY: 64)
+    text("Drag SimpleDock to Applications", points: 22, weight: .semibold, centreY: 64)
     // Above the bottom 28 pt, which Finder's path bar covers for people who keep it on.
     text("Then open it from Applications.", points: 13, weight: .medium, centreY: 346)
 

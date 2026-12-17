@@ -7,7 +7,7 @@ import SwiftUI
 /// settings, write them or restart the Dock, and macOS has no API for editing the Dock.
 /// What macOS does offer is `NSUserUnixTask`: a sandboxed app may run a script that the person
 /// put in ~/Library/Application Scripts/<app> themselves, and that script runs outside the
-/// sandbox. So the person installs the short script below once, in a save panel, and Dock Buddy
+/// sandbox. So the person installs the short script below once, in a save panel, and SimpleDock
 /// asks it for the three things it can't do itself. Without it the app still makes folders and
 /// opens them from the menu bar.
 ///
@@ -17,6 +17,7 @@ enum DockHelper {
     /// True in the Mac App Store edition: any copy signed with the App Sandbox entitlement.
     static let sandboxed = ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil
 
+    // copy-lint: ignore glossary - the old name, kept so helpers already installed still work
     static let fileName = "Dock Buddy Helper.sh"
 
     /// The whole helper. It's shown to the person as a plain file they can open and read.
@@ -34,6 +35,7 @@ enum DockHelper {
             """
         }
         #endif
+        // It keeps the app's old name, as fileName does: a changed script counts as not installed.
         // copy-lint: ignore all - a shell script the person can read, not words on screen
         return """
         #!/bin/sh
@@ -80,7 +82,7 @@ enum DockHelper {
         panel.directoryURL = folder
         panel.nameFieldStringValue = fileName
         panel.canCreateDirectories = false
-        panel.message = "Install the helper here so Dock Buddy can show and update your Dock."
+        panel.message = "Install the helper here so SimpleDock can show and update your Dock."
         panel.prompt = "Install"
         guard panel.runModal() == .OK, let chosen = panel.url else { return .cancelled }
         guard chosen.standardizedFileURL.path == file.standardizedFileURL.path else { return .wrongPlace }
@@ -181,7 +183,7 @@ struct DockSetup: View {
         }
         .padding(16)
         .frame(maxWidth: 720)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))   // design-lint: ignore raw-radius - the Dock's stand-in, rounded as the Dock is
+        .dockSurface(in: RoundedRectangle(cornerRadius: 20, style: .continuous))   // design-lint: ignore raw-radius - the Dock's stand-in, rounded as the Dock is
         .accessibilityIdentifier("dock-setup")
     }
 }
@@ -207,7 +209,7 @@ struct HelperSettings: View {
         } footer: {
             Text(store.helperInstalled
                  ? "The helper is a short script that reads your Dock’s settings, writes them and restarts the Dock. To remove it, move it to the Trash."  // copy-lint: ignore length - says all the helper does and how to remove it, once
-                 : "Dock Buddy uses a small helper to show and update your Dock. Without it, your folders open from the menu bar.")
+                 : "SimpleDock uses a small helper to show and update your Dock. Without it, your folders open from the menu bar.")
                 .foregroundStyle(.secondary)
         }
     }

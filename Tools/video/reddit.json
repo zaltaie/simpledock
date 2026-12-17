@@ -91,9 +91,9 @@
     {
       "type": "end",
       "dur": 3.6,
-      "title": "Dock Buddy",
+      "title": "SimpleDock",
       "line": "Free. Open source. No data collected.",
-      "url": "github.com/zaltaie/dock-buddy"
+      "url": "github.com/zaltaie/simpledock"
     }
   ]
 }

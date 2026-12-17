@@ -1,6 +1,6 @@
 .build/
 build/
-DockBuddy.xcodeproj/
+SimpleDock.xcodeproj/
 .wrangler/
 
 # What the video takes and renders make, and the caption font (Tools/video/README.md)

@@ -1,5 +1,5 @@
 name: Report a problem
-description: Something in Dock Buddy doesn't work as it should.
+description: Something in SimpleDock doesn't work as it should.
 labels: ["bug"]
 body:
   - type: markdown
@@ -19,7 +19,7 @@ body:
       label: Steps to make it happen
       description: What you did, one step per line, so it can be tried on another Mac.
       placeholder: |
-        1. Open Dock Buddy
+        1. Open SimpleDock
         2. Drag Notes onto the Work folder
         3. The Dock shows Notes twice
     validations:
@@ -35,8 +35,8 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Dock Buddy version
-      description: Dock Buddy → About Dock Buddy.
+      label: SimpleDock version
+      description: SimpleDock → About SimpleDock.
       placeholder: "1.0 (1)"
     validations:
       required: true
@@ -44,7 +44,7 @@ body:
     id: edition
     attributes:
       label: Edition
-      description: Where your copy of Dock Buddy came from.
+      description: Where your copy of SimpleDock came from.
       options:
         - Downloaded from the website
         - Mac App Store
