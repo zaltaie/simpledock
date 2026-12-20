@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-12-20: A glass install window, counts as numbers, two clear downloads
+
+The owner: "improve design on app design lingo … improve installer … make sure download is clean for silicon and mac intel on github", with their App Design Lingo PDF (glassy, never glossy; athletic numbers; fewer words).
+
+- **Install window:** the glow behind each icon is gone. Both icons and their names sit on one frosted violet card with a thin light edge, under one title. The second line ("Then open it from Applications.") is gone. The arrow is dotted, with a solid head (`Tools/dmg`).
+- **Smaller download:** the DMGs are LZMA (`ULMO`), 11% smaller than LZFSE. They open on macOS 10.15 and later, and SimpleDock needs 13.
+- **A folder's count is a number:** the header shows a heavy "5" with "apps" small beside it, on one baseline. The Apps footer is one short sentence.
+- **README:** "Download for Apple silicon" and "Download for Intel" side by side, how to tell which Mac you have, and the current window in place of the demo GIF, which still shows the old name.
+- **Why the links were broken:** 1.5 renamed the DMGs, but 1.4 was the newest release, so `releases/latest/download/SimpleDock.dmg` was a 404 until 1.5 was released.
+
 ## 2026-12-16: SimpleDock, a lavender folder with a pixel face
 
 The owner: "Improve icon design to use layers and simplified. Rename dock buddy to a different name implement easier Liquid Glass design and brand guidelines", then, from the options, "get more inspiration from early Apple icon design", "Shelf something vintage apple naming", "More dock folder … keep early Apple theme", "Keep the face", "Make it the vintage Mac folder too so it's clear" and "more colour more clear. Think arc".

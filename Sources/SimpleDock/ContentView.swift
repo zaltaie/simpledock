@@ -439,15 +439,14 @@ struct FolderEditor: View {
             Section {
                 HStack(spacing: 20) {
                     LookTile(folder: $folder)
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: 2) {
                         TextField("Folder Name", text: $folder.name)
                             .labelsHidden()
                             .accessibilityIdentifier("folder-name")
                             .textFieldStyle(.plain)
                             .font(.title.weight(.semibold))
                             .focused($nameFocused)
-                        Text(folder.summary)
-                            .foregroundStyle(.secondary)
+                        FolderCount(folder: folder)
                     }
                 }
                 .padding(.vertical, 6)
@@ -479,7 +478,7 @@ struct FolderEditor: View {
             } header: {
                 Text("Apps")
             } footer: {
-                Text("Drag apps in from Finder or the Dock below, or out onto the Dock. A folder goes when its last app does.")
+                Text("Drag apps in from Finder or the Dock, or out to remove them.")
                     .foregroundStyle(.secondary)
             }
 
@@ -567,6 +566,34 @@ struct FolderEditor: View {
 }
 
 /// The folder's big tile: click it to change its look.
+/// The folder's size as a number first: a bold count with its unit small beside it, on one
+/// baseline, then where it shows if that isn't the Dock.
+struct FolderCount: View {
+    let folder: DockFolder
+
+    var body: some View {
+        if folder.apps.isEmpty {
+            Text(folder.summary).foregroundStyle(.secondary)
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("\(folder.apps.count)")
+                    .font(.largeTitle.weight(.heavy).monospacedDigit())
+                    .contentTransition(.numericText())
+                    .animation(.brisk, value: folder.apps.count)
+                Text(folder.apps.count == 1 ? "app" : "apps")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                if !folder.inDock {
+                    Text(folder.inMenuBar ? "· Menu bar only" : "· Not shown")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(folder.summary)
+        }
+    }
+}
+
 struct LookTile: View {
     @Binding var folder: DockFolder
     @State private var editing = false

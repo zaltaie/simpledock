@@ -7,7 +7,7 @@ import os.path
 app = defines["app"]  # noqa: F821 (dmgbuild supplies defines)
 name = os.path.basename(app.rstrip("/"))
 
-format = "ULFO"  # LZFSE, opens on any Mac with macOS 10.11 or later
+format = "ULMO"  # LZMA: the smallest download; opens on macOS 10.15 or later (SimpleDock needs 13)
 filesystem = "HFS+"
 files = [app]
 symlinks = {"Applications": "/Applications"}

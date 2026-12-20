@@ -1,2 +1,4 @@
 - Dock Buddy is now SimpleDock. Your folders, settings and Dock stay as they are.
 - A new icon: a lavender folder with a pixel face.
+- A cleaner install window and a smaller download.
+- Each folder shows its app count at a glance.
