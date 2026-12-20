@@ -59,6 +59,22 @@ fi
 REPO=zaltaie/simpledock
 SPARKLE_BIN=build/SourcePackages/artifacts/sparkle/Sparkle/bin
 
+# How xcodebuild signs in to the team: the account in Xcode → Settings → Accounts, or, when Xcode
+# has none, the App Store Connect API key in the login keychain (service app-store-connect-api:
+# key-id, issuer-id, private-key as base64), written to a private folder for this run only.
+AUTH=(-allowProvisioningUpdates)
+KEYDIR=""
+trap 'if [[ -n "$KEYDIR" ]]; then rm -rf "$KEYDIR"; fi' EXIT
+keychain() { security find-generic-password -s app-store-connect-api -a "$1" -w 2>/dev/null || true; }
+use_api_key() {
+  local id iss b64
+  id="$(keychain key-id)"; iss="$(keychain issuer-id)"; b64="$(keychain private-key)"
+  [[ -n "$id" && -n "$iss" && -n "$b64" ]] || return 0
+  KEYDIR="$(mktemp -d)"; chmod 700 "$KEYDIR"
+  print -rn -- "$b64" | base64 -D > "$KEYDIR/AuthKey_$id.p8"; chmod 600 "$KEYDIR/AuthKey_$id.p8"
+  AUTH+=(-authenticationKeyPath "$KEYDIR/AuthKey_$id.p8" -authenticationKeyID "$id" -authenticationKeyIssuerID "$iss")
+}
+
 # The two downloads: Apple silicon keeps the name every link already uses; Intel has its own.
 ARCHS_BUILT=(arm64 x86_64)
 dmg_for() { [[ "$1" == arm64 ]] && echo build/SimpleDock.dmg || echo build/SimpleDock-Intel.dmg; }
@@ -69,6 +85,7 @@ if (( DMG )); then
   # for each kind of Mac, so each download carries half the code (project.yml thins Sparkle too).
   command -v xcodegen >/dev/null || { echo "Needs XcodeGen: brew install xcodegen" >&2; exit 1; }
   xcodegen generate --quiet
+  use_api_key
   rm -rf build/direct build/notarized build/dmg build/SimpleDock.dmg build/SimpleDock-Intel.dmg
   for arch in $ARCHS_BUILT; do
     ARCHIVE="build/SimpleDock-$VERSION-$BUILD-direct-$arch.xcarchive"
@@ -76,19 +93,19 @@ if (( DMG )); then
     echo "Building for $(kind_of $arch)…"
     xcodebuild -project SimpleDock.xcodeproj -scheme SimpleDockDirect -configuration Release \
       -destination 'generic/platform=macOS' -archivePath "$ARCHIVE" \
-      -clonedSourcePackagesDirPath build/SourcePackages -allowProvisioningUpdates -quiet archive \
+      -clonedSourcePackagesDirPath build/SourcePackages $AUTH -quiet archive \
       ARCHS="$arch" ONLY_ACTIVE_ARCH=NO
     # Xcode signs it with Developer ID (it makes the certificate if it's missing, using the account in
     # Xcode → Settings → Accounts) and sends it to Apple's notary service. Both go before waiting
     # on either, so Apple checks them side by side.
     xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist Resources/ExportOptions-DeveloperID.plist \
-      -exportPath "build/direct/$arch" -allowProvisioningUpdates
+      -exportPath "build/direct/$arch" $AUTH
   done
   echo "Waiting for Apple to notarize both (usually a few minutes, longer the first time)…"
   for arch in $ARCHS_BUILT; do
     ARCHIVE="build/SimpleDock-$VERSION-$BUILD-direct-$arch.xcarchive"
     for try in {1..120}; do
-      xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "build/notarized/$arch" >/dev/null 2>&1 && break
+      xcodebuild -exportNotarizedApp -archivePath "$ARCHIVE" -exportPath "build/notarized/$arch" $AUTH >/dev/null 2>&1 && break
       (( try == 120 )) && { echo "Not notarized after an hour. Check Xcode → Window → Organizer." >&2; exit 1; }
       sleep 30
     done

@@ -18,7 +18,7 @@ The download links never change:
 
 ## What you need on the Mac you release from
 
-- **Xcode** signed in to the team's account (Xcode → Settings → Accounts). The Developer ID certificate is managed by Xcode in the cloud, so any Mac signed in to the account can sign.
+- **Xcode** signed in to the team's account (Xcode → Settings → Accounts), or an App Store Connect API key in the login keychain (service `app-store-connect-api`, accounts `key-id`, `issuer-id` and `private-key` as base64), which `./build.sh --dmg` uses when it finds one. The Developer ID certificate is managed by Xcode in the cloud, so either can sign.
 - **XcodeGen** (`brew install xcodegen`) and the **GitHub CLI** (`brew install gh`, then `gh auth login`).
 - **The update key** in the login keychain (below).
 
