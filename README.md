@@ -20,7 +20,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="Documentation/media/window-dark.png">
-    <img src="Documentation/media/window-light.png" width="760" alt="SimpleDock's window: folders in the sidebar, the Work folder's apps and look, and the Dock below with seven folders">
+    <img src="Documentation/media/window-light.png" width="760" alt="SimpleDock's window: four glass folders in the sidebar, the Social folder's apps and look, and the Dock below">
   </picture>
 </p>
 

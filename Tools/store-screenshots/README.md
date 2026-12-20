@@ -27,7 +27,9 @@ python3 seed.py tidy $S/tidy      # seven folders, each with its own look
 open -n "$S/SimpleDock.app" --env DOCKBUDDY_SANDBOX=$S/tidy --env DOCKBUDDY_APPEARANCE=dark
 ```
 
-Move the window onto the Retina display (System Events `set position`), click with `$S/click x y` (the menu bar icon, a sidebar row, the rainbow swatch), find window ids with `$S/windows "SimpleDock"`, and capture with `screencapture -o -x -l <id>` (or `-R` for a window with a popover or alert over it). The capture names `compose.py` expects are listed at its top. Then:
+Move the window onto the Retina display (System Events `set position`), click with `$S/click x y` (the menu bar icon, a sidebar row, the rainbow swatch), find window ids with `$S/windows "SimpleDock"`, and capture with `screencapture -o -x -l <id>` (or `-R` for a window with a popover or alert over it). The capture names `compose.py` expects are listed at its top. The README and website picture (`Documentation/media/window-*.png`, `website/public/assets/screenshot-*.png`) is `seed.py showcase`: four folders, all Glass, no suggestions, captured with its shadow (`screencapture -x -l <id>`) in light and dark. Run `swift website/tools/og.swift` after it.
+
+Then:
 
 ```sh
 python3 compose.py $S/raw ../../Documentation/AppStore

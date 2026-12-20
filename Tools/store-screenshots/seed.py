@@ -3,6 +3,7 @@
 
     python3 seed.py messy <dir>   a crowded Dock of Apple's own apps, no folders (the welcome)
     python3 seed.py tidy <dir>    the same apps tucked into folders, each with its own look
+    python3 seed.py showcase <dir>  four folders, all in the default Glass look (the README picture)
 
 Then run the debug build against it, so the real Dock is never touched:
     DOCKBUDDY_SANDBOX=<dir> DOCKBUDDY_APPEARANCE=dark .build/debug/SimpleDock
@@ -86,6 +87,15 @@ FOLDERS = [
      {"kind": "glass", "dots": [], "grain": 0}),                                             # Glass
 ]
 
+GLASS = {"kind": "glass", "dots": [], "grain": 0}
+# The README and website picture: few folders, one look, so the window reads at a glance.
+SHOWCASE = [
+    ("Social", ["Messages", "Mail", "FaceTime", "Phone", "Contacts"], GLASS),
+    ("Work", ["Calendar", "Reminders", "Notes", "Freeform", "Journal"], GLASS),
+    ("Media", ["Music", "TV", "Podcasts", "Photos"], GLASS),
+    ("Utilities", ["Weather", "Calculator", "Clock", "Shortcuts", "TextEdit", "Preview"], GLASS),
+]
+
 LEGACY = {"paper": "light", "graphite": "dark"}
 
 
@@ -143,7 +153,7 @@ def defaults(*args):
 
 
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("messy", "tidy"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("messy", "tidy", "showcase"):
         sys.exit(__doc__)
     state, root = sys.argv[1], os.path.abspath(sys.argv[2])
     subprocess.run(["rm", "-rf", root], check=True)
@@ -159,7 +169,7 @@ def main():
         apps = [app_tile(n) for n in KEPT]
         home = os.path.join(root, "Dock Folders")
         meta = {}
-        for name, members, look in FOLDERS:
+        for name, members, look in (SHOWCASE if state == "showcase" else FOLDERS):
             folder = os.path.join(home, name)
             os.makedirs(folder)
             for app in members:
@@ -183,6 +193,8 @@ def main():
     defaults("write", DOMAIN, "launcherSize", "large")
     defaults("write", DOMAIN, "suggestionsExpanded", "-bool", "false")
     defaults("write", DOMAIN, "leftOutApps", "-array", *other_companies_apps())
+    if state == "showcase":
+        defaults("write", DOMAIN, "showSuggestions", "-bool", "false")
     print(f"Seeded a {state} Dock in {root}")
 
 
